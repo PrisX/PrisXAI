@@ -325,35 +325,40 @@ export default function Home() {
 
         <section id="people" className={styles.section} aria-labelledby="people-title">
           <div className={styles.head}>
-            <Heading id="people-title" lead="The people." rest="And the rest of PrisX." />
+            <Heading id="people-title" lead="Who’s behind it." rest="And the rest of PrisX." />
           </div>
           <div className={styles.people} data-reveal="stagger">
-            <article className={styles.founder} style={{ ["--i" as string]: 0 }}>
-              <h3 className={styles.founderName}>Owen Liu</h3>
-              <p className={styles.founderRole}>Founder and research lead</p>
-              <p className={styles.founderBody}>
-                Owen founded PrisX AI in 2026 and leads its work end to end: research, data, training, inference and
-                evaluation. He writes the journal and runs the play-tests.
-              </p>
-              <dl className={styles.founderRows}>
-                <div>
-                  <dt>Leads</dt>
-                  <dd>Research, training, inference, evaluation</dd>
-                </div>
-                <div>
-                  <dt>Based in</dt>
-                  <dd>Taiwan</dd>
-                </div>
-              </dl>
-            </article>
-            <article className={styles.sibling} style={{ ["--i" as string]: 1 }}>
-              <div className={styles.siblingArt}>
-                <Plate motif="dialogue" id="pxe" className={styles.siblingPlate} />
+            <article className={styles.person} style={{ ["--i" as string]: 0 }}>
+              <div className={styles.personArt} style={{ background: "var(--saffron)" }}>
+                <Plate motif="hands" id="owen" className={styles.personPlate} />
               </div>
-              <div className={styles.siblingText}>
-                <h3 className={styles.siblingName}>PrismatiXEngine</h3>
-                <p className={styles.founderRole}>Also from PrisX</p>
-                <p className={styles.founderBody}>A visual-novel engine we want to be the most capable there is.</p>
+              <div className={styles.personText}>
+                <h3 className={styles.personName}>Owen Liu</h3>
+                <p className={styles.personRole}>Founder and research lead</p>
+                <p className={styles.personBody}>
+                  Owen leads the work end to end, from data and training to evaluation. He writes the journal and runs
+                  the play-tests.
+                </p>
+                <dl className={styles.personRows}>
+                  <div>
+                    <dt>Founded</dt>
+                    <dd>PrisX AI, 2026</dd>
+                  </div>
+                  <div>
+                    <dt>Based in</dt>
+                    <dd>Taiwan</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+            <article className={styles.person} style={{ ["--i" as string]: 1 }}>
+              <div className={styles.personArt} style={{ background: "var(--lilac)" }}>
+                <Plate motif="dialogue" id="pxe" className={styles.personPlate} />
+              </div>
+              <div className={styles.personText}>
+                <h3 className={styles.personName}>PrismatiXEngine</h3>
+                <p className={styles.personRole}>Also from PrisX</p>
+                <p className={styles.personBody}>A visual-novel engine we want to be the most capable there is.</p>
                 <a href={GITHUB} className={`${site.pill} ${site.pillDark}`} target="_blank" rel="noreferrer">
                   PrisX on GitHub
                   <External />

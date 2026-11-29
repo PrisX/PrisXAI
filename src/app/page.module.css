@@ -179,103 +179,93 @@
   line-height: 1.6;
 }
 
-/* People: the founder beside the rest of PrisX. */
+/* People: two cards with one anatomy, a plate on a colour block over the name, role and facts. */
 .people {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
 
-.founder,
-.sibling {
+.person {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-1);
+  overflow: hidden;
 }
 
-.founder {
+/* The plate fills a 2:1 box; absolute so its own 4:3 viewBox can't stretch the box taller. */
+.personArt {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  color: var(--bg);
+}
+
+.personPlate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.personText {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 32px;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px 32px 32px;
 }
 
-.founderRole {
-  margin-top: -4px;
+.personName {
+  font-size: var(--step-2);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.personRole {
+  margin-top: -6px;
   font-family: var(--font-serif), serif;
   font-size: 1.0625rem;
   color: var(--fg-2);
 }
 
-.founderName {
-  font-size: var(--step-3);
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-
-.founderBody {
+.personBody {
   color: var(--fg-2);
   line-height: 1.6;
-  max-width: 42ch;
+  max-width: 44ch;
 }
 
-.founderRows {
-  margin: auto 0 0;
-  padding-top: 20px;
+/* The facts and the link both sit on the card's bottom edge, so the two cards line up. */
+.personRows,
+.personText > a {
+  margin-top: auto;
+}
+
+.personRows {
+  align-self: stretch;
+  margin-bottom: 0;
+  padding-top: 8px;
   display: grid;
   font-size: 0.9375rem;
 }
 
-.founderRows div {
+.personRows div {
   display: grid;
   grid-template-columns: 7rem 1fr;
   gap: 16px;
-  padding: 12px 0;
+  padding: 10px 0;
   border-top: 1px solid var(--line);
 }
 
-.founderRows dt {
+.personRows dt {
   color: var(--fg-3);
 }
 
-.founderRows dd {
+.personRows dd {
   margin: 0;
-}
-
-.sibling {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  overflow: hidden;
-}
-
-.siblingArt {
-  background: var(--lilac);
-  color: var(--bg);
-  min-height: 280px;
-}
-
-.siblingPlate {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.siblingText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 32px;
-}
-
-.siblingName {
-  font-size: var(--step-2);
-  letter-spacing: -0.025em;
-}
-
-.siblingText > a {
-  margin-top: auto;
 }
 
 /*
@@ -591,13 +581,8 @@
     grid-template-columns: 1fr;
   }
 
-  .people,
-  .sibling {
+  .people {
     grid-template-columns: 1fr;
-  }
-
-  .siblingArt {
-    min-height: 200px;
   }
 }
 
