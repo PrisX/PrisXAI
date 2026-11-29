@@ -59,7 +59,8 @@ PrisX AI is the research lab of PrisX, founded in Taiwan in 2026. It is a small 
 - **Names:** PrisX is the brand; PrisX AI is its research lab. Do not use the word "frontier".
 - **Tagline:** "Intelligence, refracted." (user's pick).
 - **Mission:** "PrisX AI is the research lab of PrisX. We build models for creative work, starting with rhythm games, and hold them to the judgment of the people who play them."
-- **People:** "Founded by Owen Liu", who holds every role: research lead, training, inference and evaluation. Do not state the head count, and do not invent other members. Copy uses "we". Do not call him a student, and do not mention the science fair.
+- **People:** "Founded by Owen Liu", who leads the work end to end: research, training, inference and evaluation. Do not state the head count, and do not invent members. Copy uses "we". Do not call Owen a student, and do not mention the science fair.
+  - TheArcFox (also known as NCT) joined in November 2026 (user, 2026-11-29): a student at National Taiwan University of Science and Technology, may be described as such. Gave advice before joining; has not done project work yet, so credit no results to them. Avoid gendered pronouns (the user used both); write "TheArcFox".
 - **Logo:** "Pris" in Hanken Grotesk 600, followed by an X built from a 5×5 grid. The X's cells are solid and the other cells are faint (the user's final pick, after checking its likeness to OKX). The X alone is the favicon.
 - Model names stay as English names with decimal versions (MPR Aria, MPR Cadence, MPR Sonata, e.g. "MPR 1.5").
 - Visual bar (user's standing preference, 2026-11-28; revised the same day):

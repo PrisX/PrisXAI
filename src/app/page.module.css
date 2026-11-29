@@ -179,10 +179,10 @@
   line-height: 1.6;
 }
 
-/* People: two cards with one anatomy, a plate on a colour block over the name, role and facts. */
+/* People: cards with one anatomy, a plate on a colour block over the name, role and facts. */
 .people {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 16px;
   align-items: stretch;
 }

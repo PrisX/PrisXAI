@@ -353,6 +353,30 @@ export default function Home() {
               </div>
             </article>
             <article className={styles.person} style={{ ["--i" as string]: 1 }}>
+              <div className={`${styles.personArt} graph-paper`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, one pre-sized image */}
+                <img className={styles.portrait} src="/people/thearcfox.webp" width={256} height={256} alt="TheArcFox’s avatar" />
+              </div>
+              <div className={styles.personText}>
+                <h3 className={styles.personName}>TheArcFox</h3>
+                <p className={styles.personRole}>Member</p>
+                <p className={styles.personBody}>
+                  A student at National Taiwan University of Science and Technology. TheArcFox gave us advice and
+                  feedback before joining the team.
+                </p>
+                <dl className={styles.personRows}>
+                  <div>
+                    <dt>Also known as</dt>
+                    <dd>NCT</dd>
+                  </div>
+                  <div>
+                    <dt>Joined</dt>
+                    <dd>November 2026</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+            <article className={styles.person} style={{ ["--i" as string]: 2 }}>
               <div className={styles.personArt} style={{ background: "var(--lilac)" }}>
                 <Plate motif="dialogue" id="pxe" className={styles.personPlate} />
               </div>

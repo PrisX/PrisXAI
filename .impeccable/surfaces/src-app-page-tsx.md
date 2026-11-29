@@ -52,7 +52,7 @@ STORY (team-first since 2026-11-29: "introduce us, not just the product"; the vi
 3. About: who we are, the engraved prism emblem (Fig. 2), and four working principles.
 4. Our first model, Maiperatorinator, mock F, followed by how it works (mock E), then the evidence: MPR 2.0 against MPR 1.5 on the 94 dev charts (`#compare`, journal 60 §3.6), blind tests, section following, and model cards (MPR 2.0 first).
 5. Read the research, mock G.
-6. People: the founder, Owen Liu (no head count), and PrismatiXEngine as the other PrisX project, linked to GitHub.
+6. People: the founder, Owen Liu, then TheArcFox (NCT, joined November 2026), then PrismatiXEngine as the other PrisX project, linked to GitHub; one card anatomy for all three (no head count). A "Join us" plate with email and Discord follows.
 7. Latest news: three cards from `content/news`, linking to `/news`.
 8. Our commitments (after Anthropic's "Learn more" row): four split plates linking to `/commitments/[slug]` pages. Then an Anthropic-style footer: a large wordmark, link columns, and the mission line. No closing banner, no "Fig. N" captions, no SEGA line (user's call).
 
