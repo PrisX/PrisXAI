@@ -1,3 +1,4 @@
+import site from "@/app/site.module.css";
 import { Plate, type Motif } from "./Art";
 import styles from "./Research.module.css";
 
@@ -134,13 +135,17 @@ const ENTRIES: { no: string; title: string; finding: string; detail: string }[] 
   },
 ];
 
-export function Research() {
+/** How many of the newest entries show before the rest fold away. */
+const VISIBLE = 6;
+
+function Cards({ entries, offset }: { entries: typeof ENTRIES; offset: number }) {
   return (
     <ol className={styles.grid} data-reveal="stagger">
-      {ENTRIES.map((e, i) => {
+      {entries.map((e, n) => {
+        const i = offset + n;
         const art = ART[e.no];
         return (
-          <li key={e.no} className={styles.card} data-wide={art.wide || undefined} style={{ ["--i" as string]: i % 3 }}>
+          <li key={e.no} className={styles.card} data-wide={art.wide || undefined} style={{ ["--i" as string]: n % 3 }}>
             <div className={styles.art} data-split={art.split || undefined} style={{ background: `var(--${art.tone})` }}>
               {art.split && <div className={`${styles.paper} graph-paper`} />}
               <Plate motif={art.motif} id={`j${i}`} className={styles.plate} />
@@ -164,5 +169,23 @@ export function Research() {
         );
       })}
     </ol>
+  );
+}
+
+/** Newest entries first; the earlier ones stay one click away instead of filling the page. */
+export function Research() {
+  const newest = [...ENTRIES].reverse();
+  const earlier = newest.slice(VISIBLE);
+  return (
+    <>
+      <Cards entries={newest.slice(0, VISIBLE)} offset={0} />
+      <details className={styles.earlier}>
+        <summary className={`${site.pill} ${site.pillDark} ${styles.earlierToggle}`}>
+          <span className={styles.earlierShow}>Show {earlier.length} earlier entries</span>
+          <span className={styles.earlierHide}>Hide earlier entries</span>
+        </summary>
+        <Cards entries={earlier} offset={VISIBLE} />
+      </details>
+    </>
   );
 }
