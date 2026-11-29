@@ -282,6 +282,49 @@
   margin: 0;
 }
 
+/* Join us: one wide plate under the people cards, the invitation beside the ways to reach us. */
+.join {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 24px clamp(32px, 5vw, 80px);
+  align-items: start;
+  margin-top: 16px;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.joinTitle {
+  font-size: var(--step-3);
+  line-height: 1.06;
+  max-width: 14ch;
+}
+
+.joinBody {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  color: var(--fg-2);
+  line-height: 1.6;
+}
+
+.joinBody dd a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.joinBody dl {
+  justify-self: stretch;
+}
+
+.joinBody dd {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+  color: var(--fg);
+}
+
 /*
  * Commitments: four tall plates, each a colour band beside graph paper, with the motif crossing the
  * seam (inked dark on the colour, paper on the grid), then a title and one line.
@@ -595,7 +638,8 @@
     grid-template-columns: 1fr;
   }
 
-  .people {
+  .people,
+  .join {
     grid-template-columns: 1fr;
   }
 }

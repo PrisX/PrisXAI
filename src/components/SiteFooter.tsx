@@ -19,6 +19,7 @@ const COLUMNS: { head: string; links: { label: string; href: string; external?: 
     links: [
       { label: "About", href: "/#about" },
       { label: "People", href: "/#people" },
+      { label: "Join us", href: "/#join" },
       { label: "Research", href: "/#research" },
       { label: "News", href: "/news" },
     ],

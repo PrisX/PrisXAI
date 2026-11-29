@@ -367,6 +367,33 @@ export default function Home() {
               </div>
             </article>
           </div>
+          <div id="join" className={`${styles.join} graph-paper`} data-reveal="up">
+            <h3 className={styles.joinTitle}>
+              <span className="hl-lead">Join us.</span> <span className="hl-rest">If you have the skills and the drive.</span>
+            </h3>
+            <div className={styles.joinBody}>
+              <p>
+                Machine learning, audio, data, tooling or charting: if you care about the work, tell us what you’ve
+                built and what you’d like to work on.
+              </p>
+              <dl className={styles.personRows}>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:hi@owen0924.com">hi@owen0924.com</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Discord</dt>
+                  <dd>owenliu0924</dd>
+                </div>
+              </dl>
+              <a href="mailto:hi@owen0924.com" className={`${site.pill} ${site.pillLight}`}>
+                Get in touch
+                <Arrow />
+              </a>
+            </div>
+          </div>
         </section>
 
         <section id="commitments" className={styles.section} aria-labelledby="commitments-title">
