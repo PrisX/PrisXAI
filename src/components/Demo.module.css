@@ -1,0 +1,100 @@
+.demo {
+  margin: 0;
+}
+
+/* One wide plate on graph paper; each recording sits on it as a disc cut to the ring. */
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  justify-items: center;
+  padding: clamp(32px, 5vw, 72px) clamp(24px, 5vw, 72px) clamp(56px, 6vw, 80px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.clip {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--bg);
+  /* The editor's dark disc ends at 95% of the crop. */
+  clip-path: circle(47.5% at 50% 50%);
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  color: var(--fg);
+}
+
+.chart {
+  color: var(--fg-3);
+}
+
+.toggle {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+
+.toggle:hover {
+  border-color: var(--line-3);
+  background: var(--bg);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.caption {
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .clip {
+    max-width: 320px;
+  }
+}

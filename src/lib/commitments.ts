@@ -46,8 +46,8 @@ export const COMMITMENTS: Commitment[] = [
     tone: "sky",
     body: [
       "Songs, charts and audio belong to the people who made them. We hold no rights to them and make no claim to them, including the official and community charts our models learn from.",
-      "Because those rights aren’t ours, we don’t redistribute the songs, charts or audio we train on, or features computed from that audio. The charts our models write are tied to someone else’s song, so for now we describe and measure them rather than release the files.",
-      "Every example on this site, from the notes and the simai to the waveforms, is drawn by hand and marked as illustrative.",
+      "Because those rights aren’t ours, we don’t redistribute the songs, charts or audio we train on, or features computed from that audio. The charts our models write are tied to someone else’s song, so for now we describe and measure them rather than release the files. The demo on our home page shows two of them as short screen recordings, with the song audio removed and the cover art darkened.",
+      "Apart from those recordings, which are labelled as model output, every example on this site, from the notes and the simai to the waveforms, is drawn by hand and marked as illustrative.",
     ],
   },
   {

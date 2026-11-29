@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Hatch, Plate } from "@/components/Art";
 import { BlindTests, Compare, SectionFollow } from "@/components/Evidence";
 import { HowItWorks } from "@/components/HowItWorks";
+import { Demo } from "@/components/Demo";
 import { MatrixCanvas } from "@/components/MatrixCanvas";
 import { Models } from "@/components/Models";
 import { Pipeline } from "@/components/Pipeline";
@@ -138,9 +139,8 @@ export default function Home() {
                 <span className="hl-rest">Rebuilding the hands.</span>
               </h2>
               <p className={styles.lede}>
-                Early human playtests of our 78M base MPR 2.0 pipeline (Aria 2.0 + Sonata 2.0 v2.1) caught under-dense
-                14+ charts, narrow scatter streams, and hand-flow flaws our old checkers missed. We rebuilt hand
-                simulation from scratch as HandSim 2.0.
+                Early playtests of Sonata 2.0 v2.1 found charts too light at level 14 and up, cramped streams, and
+                awkward hand flow our checkers missed. So we rebuilt hand simulation as HandSim 2.0.
               </p>
               <dl className={styles.featureStats}>
                 <div>
@@ -161,8 +161,8 @@ export default function Home() {
                 </div>
               </dl>
               <p className={styles.featureNote}>
-                Struck through: MPR 1.5 style distance and v1 hand-flow cheat rate. Development set only; preference
-                post-training, formal blind tests, and the sealed 207-song test set come next.
+                Struck through: MPR 1.5 and our old hand checker. Development set only; blind tests and the sealed test
+                set come next.
               </p>
               <div className={styles.featureActions}>
                 <Link href="/news/handsim-2-and-playtest-loop" className={`${site.pill} ${site.pillLight}`}>
@@ -175,6 +175,13 @@ export default function Home() {
               </div>
             </div>
           </article>
+        </section>
+
+        <section id="demo" className={styles.section} aria-labelledby="demo-title">
+          <div className={styles.head}>
+            <Heading id="demo-title" lead="See it play." rest="Two charts written by MPR 2.0." />
+          </div>
+          <Demo />
         </section>
 
         <section id="about" className={styles.section} aria-labelledby="about-title">
@@ -238,14 +245,8 @@ export default function Home() {
             <div className={styles.splitText} data-reveal="up">
               <h3 className={styles.h3}>MPR 2.0 against MPR 1.5</h3>
               <p>
-                The same 94 development charts, scored by the same automatic checker. Our trained base decoder (Sonata
-                2.0 v2.1) sits inside the official spread on all five style families and leaves far fewer spots that
-                can’t be played.
-              </p>
-              <p>
-                Early human playtests showed that whole-set averages still hid under-dense 14+ charts, narrow scatter
-                patterns, and awkward hand flow — leading us to build HandSim 2.0 (journal 61) ahead of preference
-                post-training and formal blind tests.
+                The same 94 development charts and the same automatic checker. Sonata 2.0 v2.1 sits inside the official
+                spread on all five style families. Players still found gaps, which led to HandSim 2.0.
               </p>
             </div>
             <Compare />
@@ -255,8 +256,7 @@ export default function Home() {
             <div className={styles.splitText} data-reveal="up">
               <h3 className={styles.h3}>Blind tests</h3>
               <p>
-                Versions compared with labels hidden, on the same songs; the preferred one is shown solid. Twice the
-                player couldn’t tell them apart, once despite a clear gap on our own report card.
+                Labels hidden, same songs; the preferred version is solid. Twice the player couldn’t tell them apart.
               </p>
             </div>
             <BlindTests />
@@ -266,13 +266,8 @@ export default function Home() {
             <div className={styles.splitText} data-reveal="up">
               <h3 className={styles.h3}>Does it follow the song?</h3>
               <p>
-                When the official chart gets busier, or saves its breaks for the chorus, does ours do the same, in the
-                same sections?
-              </p>
-              <p>
-                Density follows the song as closely as a second official chart of the same song, and doubles and holds
-                come close. Fast notes trail. Slides and breaks sit at chance. That matches what play-testers said about
-                our climaxes.
+                Density follows the song as closely as a second official chart does. Fast notes trail; slides and breaks
+                sit at chance.
               </p>
             </div>
             <SectionFollow />
