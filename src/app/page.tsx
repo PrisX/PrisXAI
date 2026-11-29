@@ -329,8 +329,9 @@ export default function Home() {
           </div>
           <div className={styles.people} data-reveal="stagger">
             <article className={styles.person} style={{ ["--i" as string]: 0 }}>
-              <div className={styles.personArt} style={{ background: "var(--saffron)" }}>
-                <Plate motif="hands" id="owen" className={styles.personPlate} />
+              <div className={`${styles.personArt} graph-paper`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, one pre-sized image */}
+                <img className={styles.portrait} src="/people/owen.webp" width={480} height={480} alt="Owen Liu’s avatar" />
               </div>
               <div className={styles.personText}>
                 <h3 className={styles.personName}>Owen Liu</h3>

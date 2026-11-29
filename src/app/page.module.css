@@ -210,6 +210,20 @@
   height: 100%;
 }
 
+/* A square avatar shown as a round portrait in the middle of the plate. */
+.portrait {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 72%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid var(--line-3);
+  object-fit: cover;
+}
+
 .personText {
   flex: 1;
   display: flex;
