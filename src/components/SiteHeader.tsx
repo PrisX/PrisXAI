@@ -8,6 +8,9 @@ import { Wordmark } from "./Wordmark";
 /** Past this many pixels of scroll, the wordmark folds down to the grid X. */
 const COMPACT_AT = 48;
 
+/** The API platform (closed beta), served by the separate prisx-platform Worker. */
+const PLATFORM = "https://platform.prisx.tech";
+
 const LINKS = [
   { href: "/#about", label: "About" },
   { href: "/#work", label: "Work" },
@@ -68,9 +71,9 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link href="/#research" className={`${site.pill} ${site.pillDark} ${site.navCta}`}>
-            Read the research
-          </Link>
+          <a href={PLATFORM} className={`${site.pill} ${site.pillDark} ${site.navCta}`}>
+            Platform
+          </a>
           <button
             ref={button}
             type="button"
@@ -96,9 +99,9 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <Link href="/#research" className={`${site.pill} ${site.pillLight} ${site.pillLg}`} onClick={() => setOpen(false)}>
-            Read the research
-          </Link>
+          <a href={PLATFORM} className={`${site.pill} ${site.pillLight} ${site.pillLg}`} onClick={() => setOpen(false)}>
+            Platform
+          </a>
         </nav>
       </div>
     </>
