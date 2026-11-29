@@ -1,0 +1,119 @@
+.main {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + clamp(64px, 10vh, 120px)) var(--gutter) 0;
+}
+
+.article {
+  display: grid;
+  gap: clamp(32px, 5vh, 56px);
+}
+
+/* Title and body share one centred reading column; the plate between them runs full width. */
+.title {
+  justify-self: center;
+  max-width: 22ch;
+  font-size: var(--step-3);
+  line-height: 1.08;
+  text-align: center;
+}
+
+/* A wide split plate: colour band on the left, graph paper on the right, motif across the seam. */
+.art {
+  position: relative;
+  height: clamp(240px, 32vw, 400px);
+  overflow: hidden;
+  color: var(--bg);
+}
+
+.paper {
+  position: absolute;
+  inset: 0 0 0 50%;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 50% 0 0);
+}
+
+.platePaper {
+  clip-path: inset(0 0 0 50%);
+  color: var(--fg);
+}
+
+/* Body in the serif voice, at reading size and measure, like a published note. */
+.body {
+  display: grid;
+  gap: 1.1em;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--fg);
+}
+
+.more {
+  margin-top: clamp(80px, 12vh, 140px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.moreTitle {
+  margin-bottom: 20px;
+  font-size: var(--step-2);
+  letter-spacing: -0.02em;
+}
+
+.more ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.more a {
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+  transition:
+    border-color 300ms var(--ease-out),
+    background-color 300ms var(--ease-out);
+}
+
+.more a:hover {
+  border-color: var(--line-3);
+  background: var(--bg-2);
+}
+
+.moreName {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.moreSummary {
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .body {
+    font-size: 1.125rem;
+  }
+
+  .more ul {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,61 @@
+.wordmark {
+  --fold: 900ms cubic-bezier(0.65, 0, 0.35, 1);
+  display: inline-flex;
+  align-items: baseline;
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/*
+ * Letters that fold away in the compact state. A one-column grid animates its track from 1fr to
+ * 0fr, so the width collapses smoothly without measuring the text.
+ */
+.fold {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  transition:
+    grid-template-columns var(--fold),
+    margin var(--fold),
+    opacity 700ms ease,
+    filter 700ms ease;
+}
+
+.fold > span {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* The grid X sits on the baseline at cap height, like a letter, with room after the "s". */
+.x {
+  flex: none;
+  margin: 0 0 0 0.12em;
+  transition:
+    transform var(--fold),
+    margin var(--fold);
+}
+
+.ai {
+  margin-left: 0.3em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--fg-2);
+}
+
+/* Compact: only the X stays, a little larger, like a mark. */
+.wordmark[data-compact] .fold {
+  grid-template-columns: 0fr;
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.wordmark[data-compact] .ai {
+  margin-left: 0;
+}
+
+.wordmark[data-compact] .x {
+  margin-left: 0;
+  transform: scale(1.5);
+}

@@ -1,0 +1,185 @@
+.main {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + clamp(64px, 10vh, 120px)) var(--gutter) 0;
+}
+
+.title {
+  max-width: 22ch;
+  font-size: var(--step-3);
+  line-height: 1.08;
+  margin-bottom: clamp(40px, 6vh, 64px);
+}
+
+/* Index: one row per post, like Anthropic's newsroom list. */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 9rem 8rem minmax(0, 1fr) 160px;
+  gap: 24px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.date,
+.category {
+  font-size: 0.9375rem;
+  color: var(--fg-3);
+}
+
+.rowText {
+  display: grid;
+  gap: 6px;
+}
+
+.rowTitle {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.rowSummary {
+  color: var(--fg-2);
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.row:hover .rowTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  height: 100px;
+  overflow: hidden;
+  color: var(--bg);
+}
+
+.thumbPlate {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Article: meta, title and body share one centred column; the plate runs wider. */
+.article {
+  display: grid;
+  gap: clamp(28px, 4vh, 44px);
+}
+
+.meta {
+  justify-self: center;
+  display: flex;
+  gap: 16px;
+  font-size: 0.9375rem;
+  color: var(--fg-3);
+}
+
+.articleTitle {
+  justify-self: center;
+  max-width: 20ch;
+  font-size: var(--step-3);
+  line-height: 1.08;
+  text-align: center;
+}
+
+.lead {
+  justify-self: center;
+  max-width: 40rem;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.375rem;
+  line-height: 1.5;
+  color: var(--fg-2);
+  text-align: center;
+}
+
+.art {
+  position: relative;
+  height: clamp(220px, 30vw, 380px);
+  overflow: hidden;
+  color: var(--bg);
+}
+
+.paper {
+  position: absolute;
+  inset: 0 0 0 50%;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 50% 0 0);
+}
+
+.platePaper {
+  clip-path: inset(0 0 0 50%);
+  color: var(--fg);
+}
+
+.body {
+  display: grid;
+  gap: 1.1em;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.body h2 {
+  margin-top: 0.8em;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.body ul {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 0.5em;
+}
+
+.body a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.body strong {
+  font-weight: 600;
+}
+
+.back {
+  justify-self: center;
+  margin-top: clamp(40px, 6vh, 64px);
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .thumb {
+    display: none;
+  }
+
+  .body {
+    font-size: 1.125rem;
+  }
+}

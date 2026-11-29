@@ -1,0 +1,7 @@
+# Cloudflare static assets: the social cards have no file extension, so name their type.
+/opengraph-image
+  Content-Type: image/png
+/news/:slug/opengraph-image
+  Content-Type: image/png
+/commitments/:slug/opengraph-image
+  Content-Type: image/png

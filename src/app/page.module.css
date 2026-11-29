@@ -1,0 +1,610 @@
+/* Home page sections. Shared chrome (nav, pills, footer) lives in site.module.css. */
+
+/* Hero: the matrix fills the viewport; a veil holds the centred copy. */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.heroCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  transform: scale(calc(1 + var(--exit, 0) * 0.12));
+  opacity: calc(1 - var(--exit, 0) * 0.7);
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* The radial veil holds the copy; the linear fade keeps the lab line legible over the ring. */
+  background:
+    radial-gradient(
+      44% 36% at 50% 47%,
+      color-mix(in srgb, var(--bg) 95%, transparent),
+      color-mix(in srgb, var(--bg) 60%, transparent) 64%,
+      transparent
+    ),
+    linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent), transparent 140px);
+  pointer-events: none;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: calc(var(--nav-h) + 24px) var(--gutter) 96px;
+  translate: 0 calc(var(--exit, 0) * -80px);
+}
+
+.heroTitle {
+  font-size: clamp(3rem, 1.2rem + 6vw, 5.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.heroLede {
+  margin-top: 28px;
+  max-width: 36rem;
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+/* The lab line sits below the reveal line, so it enters on load instead. */
+.heroMeta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 28px;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--fg);
+  animation: meta-in 1s var(--ease-out) 900ms both;
+}
+
+.heroMeta span {
+  margin-left: 0.6em;
+  font-family: var(--font-serif), serif;
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+@keyframes meta-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+  }
+}
+
+/* About: the prism emblem beside the four working principles. */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.prismFig {
+  position: relative;
+  padding: 28px 0 0 28px;
+}
+
+.prismBlock {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46%;
+  height: 62%;
+  background: var(--saffron);
+}
+
+.prismPlate {
+  position: relative;
+  border: 1px solid var(--line-2);
+}
+
+.prismSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--fg);
+}
+
+.beam {
+  stroke: var(--fg);
+  stroke-width: 3;
+}
+
+.beamInner {
+  stroke: var(--fg);
+  stroke-width: 1.4;
+}
+
+.prismEdge {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ray {
+  stroke-width: 2.4;
+}
+
+.principles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+
+.principle {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-2);
+}
+
+.principleTitle {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.principleBody {
+  color: var(--fg-2);
+  line-height: 1.6;
+}
+
+/* People: the founder beside the rest of PrisX. */
+.people {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.founder,
+.sibling {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+}
+
+.founder {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+}
+
+.founderRole {
+  margin-top: -4px;
+  font-family: var(--font-serif), serif;
+  font-size: 1.0625rem;
+  color: var(--fg-2);
+}
+
+.founderName {
+  font-size: var(--step-3);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.founderBody {
+  color: var(--fg-2);
+  line-height: 1.6;
+  max-width: 42ch;
+}
+
+.founderRows {
+  margin: auto 0 0;
+  padding-top: 20px;
+  display: grid;
+  font-size: 0.9375rem;
+}
+
+.founderRows div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.founderRows dt {
+  color: var(--fg-3);
+}
+
+.founderRows dd {
+  margin: 0;
+}
+
+.sibling {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.siblingArt {
+  background: var(--lilac);
+  color: var(--bg);
+  min-height: 280px;
+}
+
+.siblingPlate {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.siblingText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 32px;
+}
+
+.siblingName {
+  font-size: var(--step-2);
+  letter-spacing: -0.025em;
+}
+
+.siblingText > a {
+  margin-top: auto;
+}
+
+/*
+ * Commitments: four tall plates, each a colour band beside graph paper, with the motif crossing the
+ * seam (inked dark on the colour, paper on the grid), then a title and one line.
+ */
+.commits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.commit {
+  display: grid;
+  gap: 10px;
+}
+
+.commitArt {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 10px;
+  overflow: hidden;
+  color: var(--bg);
+}
+
+.commitPaper {
+  position: absolute;
+  inset: 0 0 0 30%;
+}
+
+.commitPlate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 70% 0 0);
+  transition: scale 900ms var(--ease-out);
+}
+
+.commitPlatePaper {
+  clip-path: inset(0 0 0 30%);
+  color: var(--fg);
+}
+
+.commit:hover .commitPlate {
+  scale: 1.05;
+}
+
+.commitTitle {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.commitSummary {
+  color: var(--fg-2);
+  line-height: 1.55;
+}
+
+.commit:hover .commitTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+/* Latest news: three cards, a plate on top, then title, summary and the date line. */
+.headLink {
+  justify-self: end;
+}
+
+.news {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* Fills the row whether there are two posts or three. */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.newsCard {
+  display: grid;
+  gap: 10px;
+}
+
+.newsArt {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 10px;
+  overflow: hidden;
+  color: var(--bg);
+}
+
+.newsPlate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: scale 900ms var(--ease-out);
+}
+
+.newsCard:hover .newsPlate {
+  scale: 1.05;
+}
+
+.newsCard:hover .commitTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.newsMeta {
+  display: flex;
+  gap: 14px;
+  font-size: 0.875rem;
+  color: var(--fg-3);
+}
+
+/* Featured result: a flat colour plate beside the headline, three before-and-after figures and the caveat. */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.featureArt {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  color: var(--bg);
+}
+
+.featurePlate {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.featureText {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.featureText .h2 {
+  max-width: 20ch;
+}
+
+.featureStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin: 0;
+}
+
+.featureStats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.featureStats dt {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--fg-3);
+}
+
+.featureStats dd {
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--step-2);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.featureStats s {
+  margin-right: 0.35em;
+  font-size: 0.55em;
+  color: var(--fg-3);
+  text-decoration-thickness: 1px;
+}
+
+.featureNote {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--fg-3);
+  max-width: 40rem;
+}
+
+.featureActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Sections */
+.section {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(104px, 15vh, 176px) var(--gutter) 0;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px clamp(32px, 5vw, 80px);
+  align-items: end;
+  margin-bottom: clamp(40px, 6vh, 64px);
+}
+
+.h2 {
+  font-size: var(--step-3);
+  line-height: 1.06;
+  max-width: 18ch;
+}
+
+.h3 {
+  font-size: var(--step-2);
+  line-height: 1.15;
+  color: var(--fg);
+}
+
+.lede {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--fg-2);
+  max-width: 34rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.split + .split {
+  margin-top: clamp(56px, 8vh, 96px);
+}
+
+.splitText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--fg-2);
+  max-width: 26rem;
+  position: sticky;
+  top: calc(var(--nav-h) + 32px);
+}
+
+/* Touch and narrow screens: no scroll-linked exit. */
+@media (max-width: 1080px) {
+  .heroCanvas,
+  .heroCopy {
+    transform: none;
+    translate: none;
+    opacity: 1;
+  }
+
+  .commits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  /* On narrow screens the ring's rim crosses the copy, so the veil reaches further. */
+  .veil {
+    background:
+      radial-gradient(
+        110% 44% at 50% 49%,
+        color-mix(in srgb, var(--bg) 95%, transparent),
+        color-mix(in srgb, var(--bg) 82%, transparent) 72%,
+        color-mix(in srgb, var(--bg) 30%, transparent)
+      ),
+      linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent), transparent 140px);
+  }
+
+  .heroMeta {
+    text-align: center;
+  }
+
+  .head,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .splitText {
+    position: static;
+  }
+
+  .news {
+    grid-template-columns: 1fr;
+  }
+
+  .headLink {
+    justify-self: start;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+  }
+
+  .people,
+  .sibling {
+    grid-template-columns: 1fr;
+  }
+
+  .siblingArt {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 520px) {
+  .principles,
+  .commits,
+  .featureStats {
+    grid-template-columns: 1fr;
+  }
+}

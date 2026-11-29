@@ -1,0 +1,256 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+/* Steps, with a rail that fills as the story advances */
+.steps {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 8vh 0 24vh 28px;
+}
+
+.steps::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8vh;
+  bottom: 24vh;
+  width: 1px;
+  background: var(--line-2);
+}
+
+.step {
+  position: relative;
+  min-height: 56vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  max-width: 32rem;
+  opacity: 0.32;
+  filter: blur(1.5px);
+  transition:
+    opacity 600ms var(--ease-out),
+    filter 600ms var(--ease-out);
+}
+
+/* The active step's slice of the rail is inked. */
+.step::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--fg);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 700ms var(--ease-out);
+}
+
+.step[data-active] {
+  opacity: 1;
+  filter: none;
+}
+
+.step[data-active]::before {
+  transform: none;
+}
+
+.stepTitle {
+  font-size: var(--step-2);
+  line-height: 1.15;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.stepBody {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--fg-2);
+}
+
+/* The pinned score sheet */
+.panelWrap {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  margin: 0;
+  height: calc(100svh - var(--nav-h) - 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.panel {
+  border: 1px solid var(--line-2);
+  overflow: hidden;
+}
+
+.sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--nav-h) - 130px);
+  padding: 18px 18px 14px 10px;
+  font-family: var(--font-mono), monospace;
+}
+
+/* Each stage's clip rect grows from the left edge of the staff as its --l goes 0→1. */
+.wipe {
+  transform-origin: 40px 0;
+  transform: scaleX(var(--l, 0));
+}
+
+.staff line {
+  stroke: color-mix(in srgb, var(--fg) 16%, transparent);
+  stroke-width: 1;
+}
+
+.staff text {
+  fill: var(--fg-3);
+  font-size: 13px;
+}
+
+.layer {
+  fill: none;
+}
+
+.wave {
+  stroke: var(--fg);
+  stroke-linecap: round;
+}
+
+.stem {
+  stroke: color-mix(in srgb, var(--fg) 55%, transparent);
+  stroke-width: 1;
+  fill: none;
+}
+
+.density {
+  stroke: var(--saffron);
+  stroke-width: 2;
+  fill: none;
+}
+
+.onset {
+  fill: var(--fg);
+}
+
+.bracket {
+  stroke: var(--fg-3);
+  stroke-width: 1;
+  fill: none;
+}
+
+.hand {
+  fill: var(--fg);
+  stroke: none;
+  font-size: 12px;
+}
+
+.note {
+  fill: var(--bg-1);
+  stroke-width: 2;
+}
+
+.hold {
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.slide {
+  stroke-width: 2;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.kept {
+  fill: var(--fg);
+  stroke: none;
+}
+
+.keptLabel {
+  fill: var(--fg);
+  stroke: none;
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  font-size: 15px;
+}
+
+.simai {
+  fill: var(--ray-2);
+  stroke: none;
+  font-size: 13px;
+}
+
+/* The playhead rides the stage being written. */
+.now {
+  transform: translateX(calc(40px + var(--now, 0) * 760px));
+}
+
+.now line {
+  stroke: var(--fg);
+  stroke-width: 1;
+}
+
+.now text {
+  fill: var(--fg);
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  font-size: 17px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .panelWrap {
+    order: -1;
+    top: var(--nav-h);
+    height: auto;
+    padding-block: 10px;
+    background: var(--bg);
+    z-index: 2;
+  }
+
+  .sheet {
+    max-height: 40svh;
+    padding: 8px 8px 6px 4px;
+  }
+
+  /* The sheet scales to about 0.4 here; labels are set large enough to survive it. */
+  .staff text {
+    font-size: 20px;
+  }
+
+  .now text {
+    font-size: 28px;
+  }
+
+  .steps {
+    padding: 6vh 0 18vh 20px;
+  }
+
+  .steps::before {
+    top: 6vh;
+    bottom: 18vh;
+  }
+
+  .step::before {
+    left: -20px;
+  }
+
+  .step {
+    min-height: 58vh;
+  }
+}

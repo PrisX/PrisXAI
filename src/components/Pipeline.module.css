@@ -1,0 +1,213 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.models {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.model {
+  position: relative;
+  padding: 26px 0 26px 30px;
+  border-top: 1px solid var(--line);
+}
+
+.model:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* While the session runs, the models it is not using step back to readable greys. */
+.model :is(.name > span, .body) {
+  transition: color 0.6s var(--ease-out);
+}
+
+.models:has([data-active]) .model:not([data-active]) .name > span {
+  color: var(--fg-3);
+}
+
+.models:has([data-active]) .model:not([data-active]) .body {
+  color: var(--fg-3);
+}
+
+.led {
+  position: absolute;
+  left: 2px;
+  top: 36px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--line-3);
+  transition:
+    background-color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out);
+}
+
+.model[data-active] .led {
+  background: var(--hue);
+  border-color: var(--hue);
+}
+
+.name {
+  font-size: var(--step-2);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  margin-top: 10px;
+  max-width: 44ch;
+  color: var(--fg-2);
+  line-height: 1.6;
+}
+
+/* Collage: a coral block behind a graph-paper plate, the terminal laid over the corner. */
+.collage {
+  position: relative;
+  margin: 0;
+  min-height: clamp(460px, 44vw, 600px);
+}
+
+.block {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46%;
+  height: 58%;
+  background: var(--coral);
+}
+
+.plate {
+  position: absolute;
+  right: 0;
+  top: 6%;
+  width: 78%;
+  height: 80%;
+  border: 1px solid var(--line-2);
+  overflow: hidden;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.term {
+  position: absolute;
+  right: -4%;
+  bottom: -6%;
+  width: min(52%, 360px);
+  margin: 0;
+  padding: 16px 18px 18px;
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.6);
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--fg-2);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.term code {
+  display: block;
+}
+
+.line[data-cmd] {
+  color: var(--fg);
+}
+
+.line[data-out] {
+  color: var(--ray-2);
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: var(--fg);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.scribble {
+  position: absolute;
+  left: 4%;
+  bottom: 12%;
+  width: 132px;
+  color: var(--fg);
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  translate: 0 100%;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .collage {
+    min-height: 0;
+    aspect-ratio: 5 / 4;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .collage {
+    aspect-ratio: auto;
+    display: grid;
+    gap: 12px;
+  }
+
+  .block {
+    width: 54%;
+    height: 180px;
+  }
+
+  .plate {
+    position: relative;
+    top: auto;
+    margin-top: 40px;
+    justify-self: end;
+    width: 92%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .term {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin-top: -48px;
+    font-size: 11px;
+  }
+
+  .scribble {
+    display: none;
+  }
+
+  .caption {
+    position: static;
+    translate: none;
+  }
+}

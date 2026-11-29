@@ -1,0 +1,254 @@
+:root {
+  /* Ink and paper */
+  --bg: #0d0d0c;
+  --bg-1: #161614;
+  --bg-2: #1e1d1a;
+  --line: color-mix(in srgb, var(--fg) 10%, transparent);
+  --line-2: color-mix(in srgb, var(--fg) 16%, transparent);
+  --line-3: color-mix(in srgb, var(--fg) 26%, transparent);
+
+  --fg: #ece7dc;
+  --fg-2: #a8a296;
+  --fg-3: #8f897d;
+
+  /* Collage blocks: whole panels and strips, never accents */
+  --moss: #6f9a6a;
+  --saffron: #e3b54a;
+  --sky: #7fa7c9;
+  --coral: #d9785f;
+  --lilac: #a99bd6;
+
+  /* maimai button hues, used only as light (notes, hits); src/lib/ring.ts holds the same values */
+  --ray-1: #f2a65a;
+  --ray-2: #7fd88c;
+  --ray-3: #6fd1d6;
+  --ray-4: #9b8cf5;
+  --ray-5: #e58ad6;
+  --ray-6: #6faef5;
+  --ray-7: #f2d35a;
+  --ray-8: #ef6f5f;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-max: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --nav-h: 64px;
+  --radius: 14px;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: clamp(1.4rem, 1.15rem + 0.9vw, 1.75rem);
+  --step-3: clamp(2.2rem, 1.4rem + 2.6vw, 3.4rem);
+  --step-4: clamp(2.8rem, 1.2rem + 5vw, 5.75rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: color-mix(in srgb, var(--fg) 18%, var(--bg)) var(--bg);
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+}
+
+/* Anthropic-style headline: a bold sans lead sentence, then a grey serif continuation. */
+.hl-lead {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.hl-rest {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--fg-2);
+}
+
+/* Graph paper for art plates: a 14px minor grid under a 70px major grid. */
+.graph-paper {
+  background-color: var(--bg-1);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--fg) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--fg) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--fg) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--fg) 11%, transparent) 1px, transparent 1px);
+  background-size:
+    14px 14px,
+    14px 14px,
+    70px 70px,
+    70px 70px;
+}
+
+/* Small notes under illustrations, e.g. "Illustrative. Not model output." */
+.fig {
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--fg-3);
+}
+
+p,
+li {
+  margin: 0;
+}
+
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--saffron);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--fg) 18%, var(--bg));
+  border: 3px solid var(--bg);
+  border-radius: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reveal system. Only applies once JS has flagged the document, so content is never lost. */
+.js [data-reveal] {
+  transition:
+    opacity 1s var(--ease-out),
+    transform 1s var(--ease-out),
+    filter 1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.js [data-reveal="up"]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.js [data-reveal="blur"]:not([data-in]) {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(14px);
+}
+
+.js [data-reveal="scale"]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(24px) scale(0.965);
+}
+
+/* Art plates wipe open from the bottom edge, like a print being lifted. */
+.js [data-reveal="clip"] {
+  transition:
+    clip-path 1.2s var(--ease-out),
+    transform 1.2s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.js [data-reveal="clip"]:not([data-in]) {
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(32px);
+}
+
+.js [data-reveal="words"] .w {
+  display: inline-block;
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 55ms);
+}
+
+.js [data-reveal="words"]:not([data-in]) .w {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.3em);
+}
+
+.js [data-reveal="stagger"] > * {
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 90ms);
+}
+
+.js [data-reveal="stagger"]:not([data-in]) > * {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-reveal] .w,
+  .js [data-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  /* Every transition and animation on the page, including bars, stage layers and the hero exit */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

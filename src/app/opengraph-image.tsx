@@ -1,0 +1,10 @@
+import { OG_SIZE, siteImage } from "@/lib/og";
+
+export const dynamic = "force-static";
+export const alt = "PrisX AI. Intelligence, refracted. A maimai ring drawn in characters.";
+export const size = OG_SIZE;
+export const contentType = "image/png";
+
+export default function Image() {
+  return siteImage();
+}

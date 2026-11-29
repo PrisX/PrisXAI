@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prisx-ai",
+  "compatibility_date": "2026-11-29",
+  // Cloudflare creates the DNS record and certificate for the custom domain on deploy.
+  "routes": [{ "pattern": "prisx.tech", "custom_domain": true }],
+  // Static site only: `next build` writes every page to out/, and Workers serves it as assets.
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
