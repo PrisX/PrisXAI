@@ -1,0 +1,16 @@
+PrisX AI website
+Copyright 2026 PrisX
+
+The source code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Not covered by that license, all rights reserved:
+- the PrisX and PrisX AI names, logos and wordmarks, including everything in brand/ and
+  src/app/icon.svg (see also section 6 of the license);
+- the site's written content, including content/, the copy in src/, PRODUCT.md and DESIGN.md, and
+  the research results it reports.
+
+Third-party files keep their own licenses and owners:
+- the fonts in assets/og/ (Hanken Grotesk, Lora, JetBrains Mono) are under the SIL Open Font
+  License 1.1;
+- the avatar illustration in public/people/ and the songs and cover art in public/demo/ belong to
+  their creators and are not licensed here.
