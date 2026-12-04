@@ -23,6 +23,7 @@ const ART: Record<string, { motif: Motif; tone: Tone; wide?: boolean; split?: bo
   "60": { motif: "curve", tone: "saffron", wide: true },
   "60 §3.6": { motif: "ring", tone: "moss" },
   "61": { motif: "arms", tone: "coral", wide: true },
+  "64": { motif: "ring", tone: "saffron", wide: true },
 };
 
 /** English summaries of journal entries. Every figure is taken from the entry it cites. */
@@ -132,6 +133,14 @@ const ENTRIES: { no: string; title: string; finding: string; detail: string }[] 
       "Player feedback exposed a 22.5° orientation bug and a 91.9% sparseness-cheat flaw in our old hand checkers. The rebuilt SI-scale biomechanical + 550 ms sightread engine hits 93–100% paired corruption detection and closes the cheat loophole (43.2%).",
     detail:
       "Decode-time reranking on all 94 development charts reached 0 unplayable charts, raised onset F1 to 0.725, recovered level-14 density (0.860 → 0.975), and cut awkwardness by 71% — but exposed selection bias against slides (12.3% → 9.3%, style distance 1.47), motivating slide-matched preference post-training next.",
+  },
+  {
+    no: "64",
+    title: "MPR 2.2: Aria Next v3 & Embodied Sonata Next v2",
+    finding:
+      "Mel-Band-RoFormer vocals + 4-phase sub-pixel Aria Next v3 (49.2M, oracle F1 0.774) and an embodied causal two-hand Sonata Next v2 (55.1M, val CE 0.4463) swept all five style families (MMD 0.54) and cut high-difficulty hand teleports by 78%.",
+    detail:
+      "Fixing a 25× survival-bias indexing bug (strict_future_surv) and adding zero-point density calibration (prior_logit_bias = +1.10) recovered full boss stamina (PANDORA 15.0 constant 14.49 vs official 14.44) and won 3/3 Lv 15.0 blind tests. Honest caveats: overall onset F1 is tied with MPR 2.0 (0.715 vs 0.718, p = 0.13) and slide prep rush rose alongside +12% more slides.",
   },
 ];
 

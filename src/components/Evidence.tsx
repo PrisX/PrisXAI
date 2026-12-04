@@ -26,6 +26,14 @@ const BLIND_TESTS: { a: string; b: string; result: Result; verdict: string; sour
     verdict: "First on 4 of 5 songs in a three-way blind test by a high-rated player. MPR 1.5 came last on two.",
     source: "Journal 60",
   },
+  {
+    a: "MPR 2.2",
+    b: "MPR 2.0",
+    result: "a",
+    verdict:
+      "Won all 3 Lv 15.0 boss songs on stamina and hand flow; tied on 14.0; sparser fine detail on one 14.3 chorus inspired tunable controls.",
+    source: "Journal 64",
+  },
 ];
 
 export function BlindTests() {
@@ -49,15 +57,17 @@ export function BlindTests() {
   );
 }
 
-/** Journal 60 §3.6: dev set, 94 charts from 81 songs. MPR 1.5 is `pd-start`, MPR 2.0 is Sonata 2.0 v2.1. */
-const COMPARE: { label: string; a: string; b: string; official: string; behind?: boolean }[] = [
-  { label: "Style distance to official charts", a: "4.31", b: "0.64", official: "0.74" },
-  { label: "Style families inside the official spread", a: "0 of 5", b: "5 of 5", official: "—" },
-  { label: "Charts flagged unplayable", a: "18", b: "1", official: "0" },
-  { label: "Charts two hands can’t play", a: "1", b: "0", official: "3" },
-  { label: "Slide conflicts per 1,000 notes", a: "24.7", b: "14.9", official: "19.2" },
-  { label: "DX charts with no Touch notes", a: "11 of 57", b: "6 of 57", official: "3 of 57" },
-  { label: "Onset F1, higher is better", a: "0.726", b: "0.718", official: "—", behind: true },
+/** Journals 60 & 64: dev set, 94 charts from 81 songs (@offline, zero reranking). */
+const COMPARE: { label: string; v15: string; v20: string; v22: string; official: string; behind?: boolean }[] = [
+  { label: "Style distance to official (MMD² × 100)", v15: "4.31", v20: "0.64", v22: "0.54", official: "0.74" },
+  { label: "High-diff hand teleports (Lv ≥ 13.5)", v15: "—", v20: "0.047", v22: "0.0105", official: "0.0125" },
+  { label: "High-diff bad fast jacks (/1k, Lv ≥ 13.5)", v15: "—", v20: "15.30", v22: "9.00", official: "7.17" },
+  { label: "Constant MAE (Lv 14.5–15)", v15: "—", v20: "0.47", v22: "0.40", official: "0.00" },
+  { label: "32nd-note share, closer to official", v15: "—", v20: "1.6%", v22: "3.1%", official: "4.2%" },
+  { label: "Slide share, closer to official", v15: "—", v20: "12.3%", v22: "13.7%", official: "15.1%" },
+  { label: "DX Touch share (0 touch jacks)", v15: "—", v20: "2.5%", v22: "3.3%", official: "6.5%" },
+  { label: "Charts flagged unplayable (VM red)", v15: "18", v20: "1", v22: "1", official: "0" },
+  { label: "Onset F1, higher is better", v15: "0.726", v20: "0.718", v22: "0.715", official: "—", behind: true },
 ];
 
 export function Compare() {
@@ -65,16 +75,19 @@ export function Compare() {
     <figure className={styles.follow}>
       <table className={`${styles.table} ${styles.compare}`} data-reveal="up">
         <caption className="visually-hidden">
-          MPR 1.5 against MPR 2.0 on 94 development charts, with official charts for reference.
+          MPR 1.5, MPR 2.0 and MPR 2.2 on 94 development charts, with official charts for reference.
         </caption>
         <thead>
           <tr>
             <th scope="col">Measure</th>
             <th scope="col" className={styles.num}>
-              MPR 1.5
+              1.5
+            </th>
+            <th scope="col" className={styles.num}>
+              2.0
             </th>
             <th scope="col" className={`${styles.num} ${styles.ours}`}>
-              MPR 2.0
+              MPR 2.2
             </th>
             <th scope="col" className={styles.num}>
               Official
@@ -85,17 +98,18 @@ export function Compare() {
           {COMPARE.map((r) => (
             <tr key={r.label} data-behind={r.behind || undefined}>
               <th scope="row">{r.label}</th>
-              <td className={`${styles.num} ${styles.dim}`}>{r.a}</td>
-              <td className={`${styles.num} ${styles.ours}`}>{r.b}</td>
+              <td className={`${styles.num} ${styles.dim}`}>{r.v15}</td>
+              <td className={`${styles.num} ${styles.dim}`}>{r.v20}</td>
+              <td className={`${styles.num} ${styles.ours}`}>{r.v22}</td>
               <td className={`${styles.num} ${styles.dim}`}>{r.official}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <figcaption className={styles.caption}>
-        94 development charts from 81 songs, journal 60 §3.6 (base Sonata 2.0 v2.1 before HandSim 2.0 post-training).
-        Lower is better except onset F1. Official style: how far one half of the official charts sits from the other
-        (95th percentile); elsewhere, the official charts under the same checker. Not the sealed 207-song test set.
+        94 development charts from 81 songs, journals 60 &amp; 64 (zero reranking). Lower is better except 32nd/slide/touch
+        shares (closer to official) and onset F1. Official style: split-half 95th percentile; elsewhere, official charts
+        under the same HandSim 2.1 checker. Not the sealed 207-song test set.
       </figcaption>
     </figure>
   );

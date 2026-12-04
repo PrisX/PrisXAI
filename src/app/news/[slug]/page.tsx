@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import site from "@/app/site.module.css";
 import { Plate } from "@/components/Art";
 import { Inline } from "@/components/Inline";
+import { NewsFigure } from "@/components/NewsFigures";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { pageMetadata } from "@/lib/meta";
@@ -42,7 +43,11 @@ export default async function NewsPost({ params }: PageProps<"/news/[slug]">) {
           </div>
           <div className={styles.body}>
             {post.body.map((b, i) =>
-              b.kind === "ul" ? (
+              b.kind === "figure" ? (
+                <div key={i} className={styles.figureWrap}>
+                  <NewsFigure id={b.id} />
+                </div>
+              ) : b.kind === "ul" ? (
                 <ul key={i}>
                   {b.items.map((item) => (
                     <li key={item}>

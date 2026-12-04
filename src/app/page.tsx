@@ -130,43 +130,45 @@ export default function Home() {
 
         <section id="latest" className={styles.section} aria-labelledby="latest-title">
           <article className={styles.feature} data-reveal="up">
-            <div className={styles.featureArt} style={{ background: "var(--coral)" }} aria-hidden="true">
-              <Plate motif="arms" id="feat" className={styles.featurePlate} />
+            <div className={styles.featureArt} style={{ background: "var(--saffron)" }} aria-hidden="true">
+              <Plate motif="ring" id="feat" className={styles.featurePlate} />
             </div>
             <div className={styles.featureText}>
               <h2 id="latest-title" className={styles.h2}>
-                <span className="hl-lead">Playtesting Sonata 2.0.</span>{" "}
-                <span className="hl-rest">Rebuilding the hands.</span>
+                <span className="hl-lead">MPR 2.2 is live.</span>{" "}
+                <span className="hl-rest">Embodied hands, cleaner ears, tunable charts.</span>
               </h2>
               <p className={styles.lede}>
-                Early playtests of Sonata 2.0 v2.1 found charts too light at level 14 and up, cramped streams, and
-                awkward hand flow our checkers missed. So we rebuilt hand simulation as HandSim 2.0.
+                Aria Next v3 (Mel-Band-RoFormer vocals, 49.2M) and Embodied Sonata Next v2 (44-dim causal hand comfort
+                field, 55.1M) are now the default on PrisX AI Platform — with six player-tunable chart controls.
               </p>
               <dl className={styles.featureStats}>
                 <div>
-                  <dt>Base style distance (94 dev charts)</dt>
+                  <dt>Style distance (94 dev charts)</dt>
                   <dd>
-                    <s>4.31</s> 0.64
+                    <s>0.64</s> 0.54
                   </dd>
                 </div>
                 <div>
-                  <dt>HandSim 2.0 paired corruption accuracy</dt>
-                  <dd>93–100%</dd>
+                  <dt>High-diff hand teleports (Lv ≥ 13.5)</dt>
+                  <dd>
+                    <s>0.047</s> 0.0105
+                  </dd>
                 </div>
                 <div>
-                  <dt>Sparseness-cheat rate (20% drop)</dt>
+                  <dt>Constant MAE (Lv 14.5–15)</dt>
                   <dd>
-                    <s>91.9%</s> 43.2%
+                    <s>0.47</s> 0.40
                   </dd>
                 </div>
               </dl>
               <p className={styles.featureNote}>
-                Struck through: MPR 1.5 and our old hand checker. Development set only; blind tests and the sealed test
-                set come next.
+                Struck through: MPR 2.0. Development set only (journal 64); overall onset F1 is statistically tied
+                (0.715 vs 0.718) and the sealed 207-song test set remains untouched.
               </p>
               <div className={styles.featureActions}>
-                <Link href="/news/handsim-2-and-playtest-loop" className={`${site.pill} ${site.pillLight}`}>
-                  Read the update
+                <Link href="/news/mpr-2-2" className={`${site.pill} ${site.pillLight}`}>
+                  Read the release post
                   <Arrow />
                 </Link>
                 <a href="#compare" className={`${site.pill} ${site.pillDark}`}>
@@ -243,10 +245,11 @@ export default function Home() {
 
           <div id="compare" className={styles.split}>
             <div className={styles.splitText} data-reveal="up">
-              <h3 className={styles.h3}>MPR 2.0 against MPR 1.5</h3>
+              <h3 className={styles.h3}>MPR 2.2 against MPR 2.0 and 1.5</h3>
               <p>
-                The same 94 development charts and the same automatic checker. Sonata 2.0 v2.1 sits inside the official
-                spread on all five style families. Players still found gaps, which led to HandSim 2.0.
+                The same 94 development charts and zero reranking. MPR 2.2 sweeps all five style families (0.54), cuts
+                high-difficulty hand teleports by 78%, and closes the constant gap across every level bin — while
+                overall onset F1 remains statistically tied with MPR 2.0.
               </p>
             </div>
             <Compare />
@@ -276,7 +279,7 @@ export default function Home() {
 
         <section id="status" className={styles.section} aria-labelledby="status-title">
           <div className={styles.head}>
-            <Heading id="status-title" lead="Where it stands." rest="One in testing, one finished." />
+            <Heading id="status-title" lead="Where it stands." rest="MPR 2.2 live, earlier models on record." />
             <p className={styles.lede} data-reveal="blur" style={{ ["--d" as string]: "200ms" }}>
               Trained on maimai charts only.
             </p>

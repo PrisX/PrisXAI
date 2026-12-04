@@ -11,7 +11,7 @@ const MODELS = [
   {
     name: "MPR Aria",
     task: "When notes happen.",
-    body: "Hears the track as four stems, plans how dense each section should be, and places onsets on the beat grid.",
+    body: "Hears the track through Mel-Band-RoFormer vocal separation, four stems, CQT-HPSS and MuQ, predicting a 13-channel onset prior on the beat grid.",
     hue: "var(--ray-3)",
   },
   {
@@ -22,8 +22,8 @@ const MODELS = [
   },
   {
     name: "MPR Sonata",
-    task: "Both, in one decoder.",
-    body: "Writes rhythm and placement together, guided by Aria’s 13-channel onset prior. In MPR 2.0, candidates are checked by HandSim 2.0’s biomechanical solver and 550 ms sightread model.",
+    task: "Both, with embodied hands.",
+    body: "In MPR 2.2, Embodied Sonata Next v2 writes rhythm and placement together while tracking a 44-dim causal two-hand comfort field at every token.",
     hue: "var(--ray-4)",
   },
 ];
@@ -31,15 +31,15 @@ const MODELS = [
 type Line = { text: string; model: number; cmd?: boolean };
 
 const SESSION: Line[] = [
-  { text: "$ mpr aria --song track.flac", model: 0, cmd: true },
-  { text: "  stems         4 separated + MuQ", model: 0 },
-  { text: "  onsets        13-ch beat-grid prior", model: 0 },
+  { text: "$ mpr aria-next --song track.flac", model: 0, cmd: true },
+  { text: "  audio         RoFormer vocals + stems + CQT + MuQ", model: 0 },
+  { text: "  onsets        49.2M soup, 13-ch beat-grid prior", model: 0 },
   { text: "$ mpr cadence --onsets aria.out", model: 1, cmd: true },
   { text: "  notes         tap hold slide touch break", model: 1 },
   { text: "  hands         two tracked, rules on", model: 1 },
-  { text: "$ mpr sonata2 --prior aria2  # MPR 2.0", model: 2, cmd: true },
-  { text: "  candidates    6 drafted, 52.5M decoder", model: 2 },
-  { text: "  handsim 2.0   3D forearm + 550ms sightread", model: 2 },
+  { text: "$ mpr sonata-next --model mpr-2.2", model: 2, cmd: true },
+  { text: "  decoder       55.1M embodied, 44-dim hand field", model: 2 },
+  { text: "  controls      recommended (6 tunable knobs)", model: 2 },
   { text: "→ maidata.txt", model: -1 },
 ];
 const STARTS = SESSION.map((_, n) => SESSION.slice(0, n).reduce((sum, l) => sum + l.text.length + 1, 0));

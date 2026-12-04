@@ -160,6 +160,13 @@
   text-decoration-thickness: 1px;
 }
 
+.figureWrap {
+  display: grid;
+  justify-items: center;
+  width: min(calc(100vw - 2 * var(--gutter)), 52rem);
+  margin-inline: calc(50% - min(calc(100vw - 2 * var(--gutter)), 52rem) / 2);
+}
+
 .body strong {
   font-weight: 600;
 }

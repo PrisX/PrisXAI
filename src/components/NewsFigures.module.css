@@ -1,0 +1,302 @@
+/* Handcrafted SVG benchmark figures inside news articles (DESIGN.md compliant). */
+
+.figure {
+  margin: 0.8em 0;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  width: min(100%, 52rem);
+  justify-self: center;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.78rem;
+  color: var(--fg-2);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend i {
+  display: inline-block;
+  flex: none;
+}
+
+.swatchNew {
+  width: 12px;
+  height: 8px;
+  border-radius: 1.5px;
+  background: var(--saffron);
+}
+
+.swatchOld {
+  width: 12px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--line-3);
+}
+
+.dotNew {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--saffron);
+}
+
+.dotOld {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fg-3);
+}
+
+.dashRef {
+  width: 14px;
+  height: 0;
+  border-top: 1.5px dashed var(--fg-2);
+}
+
+.tickRef {
+  width: 2px;
+  height: 11px;
+  background: var(--fg);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+}
+
+.gridLine {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.zeroLine {
+  stroke: var(--line-3);
+  stroke-width: 1;
+}
+
+.refLine {
+  stroke: var(--fg-2);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.refLabel {
+  fill: var(--fg-2);
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+}
+
+.rowRule {
+  stroke: var(--line);
+  stroke-width: 0.8;
+}
+
+.axisLabel {
+  fill: var(--fg-3);
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+}
+
+.rowLabel {
+  fill: var(--fg-2);
+  font-size: 12.5px;
+}
+
+.rowLabelBold {
+  fill: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.barNew {
+  fill: var(--saffron);
+}
+
+.barWarn {
+  fill: var(--coral);
+}
+
+.barOld {
+  fill: var(--line-3);
+}
+
+.connector {
+  stroke: var(--line-3);
+  stroke-width: 1.5;
+}
+
+.pointOld {
+  fill: var(--fg-3);
+}
+
+.pointNew {
+  fill: var(--saffron);
+  stroke: var(--bg-1);
+  stroke-width: 1.5;
+}
+
+.offNotch {
+  stroke: var(--fg);
+  stroke-width: 1.6;
+}
+
+.valPrimary {
+  fill: var(--fg);
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.valMuted {
+  fill: var(--fg-3);
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 400;
+}
+
+.deltaGood {
+  fill: var(--moss);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.deltaWarn {
+  fill: var(--coral);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Metric cards grid (Fig. 4) */
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metricCard {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.metricLabel {
+  font-size: 0.78rem;
+  color: var(--fg-2);
+  line-height: 1.35;
+}
+
+.metricNums {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricNow {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.metricWas {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--fg-3);
+}
+
+.miniBars {
+  display: grid;
+  gap: 4px;
+}
+
+.miniTrack {
+  display: block;
+  height: 5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  overflow: hidden;
+}
+
+.miniFillNew {
+  display: block;
+  height: 100%;
+  background: var(--saffron);
+}
+
+.miniFillOld {
+  display: block;
+  height: 100%;
+  background: var(--line-3);
+}
+
+.metricRef {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--fg-3);
+}
+
+.caption {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--fg-3);
+}
+
+.caption strong {
+  color: var(--fg-2);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .figure {
+    padding: 18px 16px;
+  }
+
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .metricGrid {
+    grid-template-columns: 1fr;
+  }
+}

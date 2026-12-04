@@ -19,7 +19,10 @@ import type { Tone } from "./commitments";
  * The body supports paragraphs, `## ` headings, `- ` lists, **bold** and [links](https://…).
  */
 
-export type Block = { kind: "p" | "h2"; text: string } | { kind: "ul"; items: string[] };
+export type Block =
+  | { kind: "p" | "h2"; text: string }
+  | { kind: "ul"; items: string[] }
+  | { kind: "figure"; id: string };
 
 export type Post = {
   slug: string;
@@ -52,6 +55,9 @@ function parse(slug: string, source: string): Post {
     .map((chunk) => {
       const lines = chunk.split(/\r?\n/).map((l) => l.trim());
       if (lines.every((l) => l.startsWith("- "))) return { kind: "ul", items: lines.map((l) => l.slice(2)) };
+      if (lines.length === 1 && lines[0].startsWith("::figure ")) {
+        return { kind: "figure", id: lines[0].slice(9).trim() };
+      }
       if (lines[0].startsWith("## ")) return { kind: "h2", text: lines.join(" ").slice(3) };
       return { kind: "p", text: lines.join(" ") };
     });
