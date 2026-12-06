@@ -23,7 +23,9 @@ const ART: Record<string, { motif: Motif; tone: Tone; wide?: boolean; split?: bo
   "60": { motif: "curve", tone: "saffron", wide: true },
   "60 §3.6": { motif: "ring", tone: "moss" },
   "61": { motif: "arms", tone: "coral", wide: true },
-  "64": { motif: "ring", tone: "saffron", wide: true },
+  "64": { motif: "ring", tone: "lilac" },
+  "70": { motif: "wave", tone: "sky", split: true },
+  "71": { motif: "ring", tone: "saffron", wide: true },
 };
 
 /** English summaries of journal entries. Every figure is taken from the entry it cites. */
@@ -141,6 +143,22 @@ const ENTRIES: { no: string; title: string; finding: string; detail: string }[] 
       "Mel-Band-RoFormer vocals + 4-phase sub-pixel Aria Next v3 (49.2M, oracle F1 0.774) and an embodied causal two-hand Sonata Next v2 (55.1M, val CE 0.4463) swept all five style families (MMD 0.54) and cut high-difficulty hand teleports by 78%.",
     detail:
       "Fixing a 25× survival-bias indexing bug (strict_future_surv) and adding zero-point density calibration (prior_logit_bias = +1.10) recovered full boss stamina (PANDORA 15.0 constant 14.49 vs official 14.44) and won 3/3 Lv 15.0 blind tests. Honest caveats: overall onset F1 is tied with MPR 2.0 (0.715 vs 0.718, p = 0.13) and slide prep rush rose alongside +12% more slides.",
+  },
+  {
+    no: "70",
+    title: "Aria 4.1, 200 Hz transients & 3.3× high-res backfill",
+    finding:
+      "Backfilling 200 Hz short-window transients and CQT-HPSS across 4,000 audited community tracks (5,758 high-res songs) pushed Aria 4.1 solo to 0.7625 / 0.7611 F1 (+0.70% threshold F1 vs MPR 2.2) and the Aria 4.1 + 4.0 v2 ensemble to 0.7644 pure audio.",
+    detail:
+      "Controlled 21.8M Sonata 3.0 Mini ablations exposed a clean Pareto frontier between rhythm-locked Route A (zero Aria→Sonata leak) and joint Route B (longer 16th streams and natural stamina) — proving a single joint-trained checkpoint can decode cleanly in both modes.",
+  },
+  {
+    no: "71",
+    title: "MPR 3.0 Maestro: 98.6M Sonata 3.0 & Gold dual-mode decoder",
+    finding:
+      "Scaling Embodied Sonata 3.0 to 98.6M with 88-dim HandCanvasV2 reached a new validation floor (ema_ce 0.4763, tap/slide hand accuracy 95.29% / 91.33%) at step 8,000, lifting end-to-end onset F1 significantly over MPR 2.2 (0.726 vs 0.717, p = 0.0055) with 0/94 infeasible and 0/94 VM red.",
+    detail:
+      "Honest logs: a 3,000-step WSD cosine cooldown from step 8,000 rose monotonically (0.4763 → 0.4967), confirming step 8,000 is the data-limited optimum; and an overly harsh initial inner_muri_penalty (1.2) suppressed slides to 8.5–9.5% before restricting the penalty to taps/holds (0.55) with a median slide-share guard restored 11.8% slides, 20.6% double-slides, and −56% to −64% high-difficulty inner-ring muri.",
   },
 ];
 
