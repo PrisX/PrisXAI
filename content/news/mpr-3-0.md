@@ -3,8 +3,8 @@ title: MPR 3.0 Maestro: 200 Hz ears, 88-dim hand canvas, and zero infeasible cha
 date: 2026-12-06
 category: Release
 summary: MPR 3.0 Maestro pairs the Aria 4.1 + 4.0 v2 ensemble (200 Hz transients + Mel-Band-RoFormer) with Embodied Sonata 3.0 Flagship (98.6M, 88-dim HandCanvasV2) — reaching 0 of 94 infeasible and 0 of 94 VM red charts, cutting high-difficulty inner-ring muri by 56–64%, and unlocking Dual-Mode rhythm plus Era and Charter controls.
-motif: ring
-tone: saffron
+motif: maestro
+tone: coral
 ---
 
 MPR 3.0 Maestro is now the default model on [PrisX AI Platform](https://platform.prisx.tech). It upgrades the entire generation stack — **Aria 4.1** (49.7M) ensembled 50/50 with **Aria 4.0 v2** (49.7M) and **Embodied Sonata 3.0 Flagship** (98.6M), totaling **198.1M trained parameters** on top of a ~600M pretrained audio front-end (~800M end-to-end) — while keeping `mpr-2.2` and `mpr-2.0` selectable for side-by-side comparison.

@@ -7,7 +7,7 @@ const MODELS = [
     state: "Live default",
     live: true,
     featured: true,
-    art: { motif: "ring" as Motif, tone: "var(--saffron)" },
+    art: { motif: "maestro" as Motif, tone: "var(--coral)" },
     summary:
       "Now the flagship default on PrisX AI Platform (198.1M trained parameters, ~800M end-to-end). Pairs 200 Hz transient ears with an 88-dim HandCanvasV2 decoder, Dual-Mode Locked/Joint rhythm, and native Era, Version & Charter controls.",
     rows: [
@@ -22,7 +22,7 @@ const MODELS = [
     state: "Selectable",
     live: false,
     featured: false,
-    art: { motif: "wave" as Motif, tone: "var(--lilac)" },
+    art: { motif: "wave" as Motif, tone: "var(--saffron)" },
     summary:
       "Previous release (104.2M trained parameters across Aria Next v3 and Embodied Sonata Next v2), kept selectable on PrisX AI Platform with its six tuning knobs.",
     rows: [

@@ -22,10 +22,10 @@ const ART: Record<string, { motif: Motif; tone: Tone; wide?: boolean; split?: bo
   "52 §30": { motif: "arms", tone: "sky", split: true },
   "60": { motif: "curve", tone: "saffron", wide: true },
   "60 §3.6": { motif: "ring", tone: "moss" },
-  "61": { motif: "arms", tone: "coral", wide: true },
-  "64": { motif: "ring", tone: "lilac" },
+  "61": { motif: "arms", tone: "lilac", wide: true },
+  "64": { motif: "ring", tone: "saffron" },
   "70": { motif: "wave", tone: "sky", split: true },
-  "71": { motif: "ring", tone: "saffron", wide: true },
+  "71": { motif: "ring", tone: "coral", wide: true },
 };
 
 /** English summaries of journal entries. Every figure is taken from the entry it cites. */

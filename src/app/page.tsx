@@ -130,8 +130,8 @@ export default function Home() {
 
         <section id="latest" className={styles.section} aria-labelledby="latest-title">
           <article className={styles.feature} data-reveal="up">
-            <div className={styles.featureArt} style={{ background: "var(--saffron)" }} aria-hidden="true">
-              <Plate motif="ring" id="feat" className={styles.featurePlate} />
+            <div className={styles.featureArt} style={{ background: "var(--coral)" }} aria-hidden="true">
+              <Plate motif="maestro" id="feat" className={styles.featurePlate} />
             </div>
             <div className={styles.featureText}>
               <h2 id="latest-title" className={styles.h2}>
