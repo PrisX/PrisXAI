@@ -15,13 +15,8 @@
   overflow: hidden;
 }
 
-.card[data-featured],
-.card[data-wide] {
+.card[data-featured] {
   grid-column: 1 / -1;
-}
-
-.card[data-wide] .art {
-  height: 132px;
 }
 
 .art {

@@ -130,46 +130,44 @@ export default function Home() {
 
         <section id="latest" className={styles.section} aria-labelledby="latest-title">
           <article className={styles.feature} data-reveal="up">
-            <div className={styles.featureArt} style={{ background: "var(--coral)" }} aria-hidden="true">
-              <Plate motif="maestro" id="feat" className={styles.featurePlate} />
+            <div className={styles.featureArt} style={{ background: "var(--saffron)" }} aria-hidden="true">
+              <Plate motif="ring" id="feat" className={styles.featurePlate} />
             </div>
             <div className={styles.featureText}>
               <h2 id="latest-title" className={styles.h2}>
-                <span className="hl-lead">MPR 3.0 Maestro is live.</span>{" "}
-                <span className="hl-rest">200 Hz ears, 88-dim hand canvas, zero infeasible charts.</span>
+                <span className="hl-lead">MPR 2.2 is live.</span>{" "}
+                <span className="hl-rest">Embodied hands, cleaner ears, tunable charts.</span>
               </h2>
               <p className={styles.lede}>
-                Aria 4.1 + 4.0 v2 ensemble (200 Hz short-window transients + Mel-Band-RoFormer) and Embodied Sonata 3.0
-                Flagship (98.6M, 88-dim HandCanvasV2) are now the default on PrisX AI Platform — with Dual-Mode
-                Locked/Joint rhythm plus Era and Charter controls.
+                Aria Next v3 (Mel-Band-RoFormer vocals, 49.2M) and Embodied Sonata Next v2 (44-dim causal hand comfort
+                field, 55.1M) are now the default on PrisX AI Platform — with six player-tunable chart controls.
               </p>
               <dl className={styles.featureStats}>
                 <div>
-                  <dt>Infeasible / VM red (94 dev)</dt>
+                  <dt>Style distance (94 dev charts)</dt>
                   <dd>
-                    <s>5 / 1</s> 0 / 0
+                    <s>0.64</s> 0.54
                   </dd>
                 </div>
                 <div>
-                  <dt>High-diff inner-ring muri (/1k)</dt>
+                  <dt>High-diff hand teleports (Lv ≥ 13.5)</dt>
                   <dd>
-                    <s>22.30</s> 9.91
+                    <s>0.047</s> 0.0105
                   </dd>
                 </div>
                 <div>
-                  <dt>End-to-end onset F1 (p = 0.0055)</dt>
+                  <dt>Constant MAE (Lv 14.5–15)</dt>
                   <dd>
-                    <s>0.717</s> 0.726
+                    <s>0.47</s> 0.40
                   </dd>
                 </div>
               </dl>
               <p className={styles.featureNote}>
-                Struck through: MPR 2.2. Development set only (journal 71, n = 94 / Lv ≥ 13.5 n = 37); Locked Precision
-                reaches 0/94 infeasible and 0/94 VM red, Expressive Joint reaches 5.15 NPS and 8.12 inner-ring muri. The
-                sealed 207-song test set remains untouched.
+                Struck through: MPR 2.0. Development set only (journal 64); overall onset F1 is statistically tied
+                (0.715 vs 0.718) and the sealed 207-song test set remains untouched.
               </p>
               <div className={styles.featureActions}>
-                <Link href="/news/mpr-3-0" className={`${site.pill} ${site.pillLight}`}>
+                <Link href="/news/mpr-2-2" className={`${site.pill} ${site.pillLight}`}>
                   Read the release post
                   <Arrow />
                 </Link>
@@ -247,12 +245,11 @@ export default function Home() {
 
           <div id="compare" className={styles.split}>
             <div className={styles.splitText} data-reveal="up">
-              <h3 className={styles.h3}>MPR 3.0 against MPR 2.2 and 2.0</h3>
+              <h3 className={styles.h3}>MPR 2.2 against MPR 2.0 and 1.5</h3>
               <p>
-                The same 94 development charts. MPR 3.0 Maestro breaks the onset F1 tie significantly ahead of MPR 2.2
-                (0.726 vs 0.717, p = 0.0055), reaches 0 of 94 infeasible and 0 of 94 VM red charts, and cuts
-                high-difficulty inner-ring muri by 56% — while honestly noting that slide share under the safety guard
-                sits slightly below official (11.8% vs 15.1%).
+                The same 94 development charts and zero reranking. MPR 2.2 sweeps all five style families (0.54), cuts
+                high-difficulty hand teleports by 78%, and closes the constant gap across every level bin — while
+                overall onset F1 remains statistically tied with MPR 2.0.
               </p>
             </div>
             <Compare />
@@ -282,7 +279,7 @@ export default function Home() {
 
         <section id="status" className={styles.section} aria-labelledby="status-title">
           <div className={styles.head}>
-            <Heading id="status-title" lead="Where it stands." rest="MPR 3.0 Maestro live, earlier models on record." />
+            <Heading id="status-title" lead="Where it stands." rest="MPR 2.2 live, earlier models on record." />
             <p className={styles.lede} data-reveal="blur" style={{ ["--d" as string]: "200ms" }}>
               Trained on maimai charts only.
             </p>

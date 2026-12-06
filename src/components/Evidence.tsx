@@ -57,19 +57,17 @@ export function BlindTests() {
   );
 }
 
-/** Journals 60, 64 & 71: dev set, 94 charts from 81 songs (Lv >= 13.5 high-diff subset n = 37). */
-const COMPARE: { label: string; v20: string; v22: string; v30: string; official: string; behind?: boolean }[] = [
-  { label: "End-to-end onset F1 (higher is better)", v20: "0.718", v22: "0.717", v30: "0.726", official: "—" },
-  { label: "Infeasible charts (of 94)", v20: "—", v22: "5", v30: "0", official: "3" },
-  { label: "Charts flagged unplayable (VM red)", v20: "1", v22: "1", v30: "0", official: "0" },
-  { label: "Hard interference (/1k)", v20: "—", v22: "14.67", v30: "7.16", official: "18.89" },
-  { label: "High-diff inner-ring muri (/1k, Lv ≥ 13.5)", v20: "—", v22: "22.30", v30: "9.91", official: "28.89" },
-  { label: "High-diff unmotivated slow straights (/1k)", v20: "—", v22: "0.786", v30: "0.329", official: "0.374" },
-  { label: "High-diff boxy 1/12 touch (/1k)", v20: "—", v22: "1.076", v30: "0.289", official: "0.802" },
-  { label: "High-diff wide-scatter step share", v20: "—", v22: "0.455", v30: "0.511", official: "0.479" },
-  { label: "Pattern diversity top-5 share (lower = richer)", v20: "—", v22: "0.468", v30: "0.412", official: "0.401" },
-  { label: "Double-slide share, closer to official", v20: "—", v22: "17.4%", v30: "20.6%", official: "26.7%" },
-  { label: "Slide share, closer to official (caveat)", v20: "12.3%", v22: "14.1%", v30: "11.8%", official: "15.1%", behind: true },
+/** Journals 60 & 64: dev set, 94 charts from 81 songs (@offline, zero reranking). */
+const COMPARE: { label: string; v15: string; v20: string; v22: string; official: string; behind?: boolean }[] = [
+  { label: "Style distance to official (MMD² × 100)", v15: "4.31", v20: "0.64", v22: "0.54", official: "0.74" },
+  { label: "High-diff hand teleports (Lv ≥ 13.5)", v15: "—", v20: "0.047", v22: "0.0105", official: "0.0125" },
+  { label: "High-diff bad fast jacks (/1k, Lv ≥ 13.5)", v15: "—", v20: "15.30", v22: "9.00", official: "7.17" },
+  { label: "Constant MAE (Lv 14.5–15)", v15: "—", v20: "0.47", v22: "0.40", official: "0.00" },
+  { label: "32nd-note share, closer to official", v15: "—", v20: "1.6%", v22: "3.1%", official: "4.2%" },
+  { label: "Slide share, closer to official", v15: "—", v20: "12.3%", v22: "13.7%", official: "15.1%" },
+  { label: "DX Touch share (0 touch jacks)", v15: "—", v20: "2.5%", v22: "3.3%", official: "6.5%" },
+  { label: "Charts flagged unplayable (VM red)", v15: "18", v20: "1", v22: "1", official: "0" },
+  { label: "Onset F1, higher is better", v15: "0.726", v20: "0.718", v22: "0.715", official: "—", behind: true },
 ];
 
 export function Compare() {
@@ -77,19 +75,19 @@ export function Compare() {
     <figure className={styles.follow}>
       <table className={`${styles.table} ${styles.compare}`} data-reveal="up">
         <caption className="visually-hidden">
-          MPR 2.0, MPR 2.2 and MPR 3.0 Maestro on 94 development charts, with official charts for reference.
+          MPR 1.5, MPR 2.0 and MPR 2.2 on 94 development charts, with official charts for reference.
         </caption>
         <thead>
           <tr>
             <th scope="col">Measure</th>
             <th scope="col" className={styles.num}>
-              2.0
+              1.5
             </th>
             <th scope="col" className={styles.num}>
-              2.2
+              2.0
             </th>
             <th scope="col" className={`${styles.num} ${styles.ours}`}>
-              MPR 3.0
+              MPR 2.2
             </th>
             <th scope="col" className={styles.num}>
               Official
@@ -100,18 +98,18 @@ export function Compare() {
           {COMPARE.map((r) => (
             <tr key={r.label} data-behind={r.behind || undefined}>
               <th scope="row">{r.label}</th>
+              <td className={`${styles.num} ${styles.dim}`}>{r.v15}</td>
               <td className={`${styles.num} ${styles.dim}`}>{r.v20}</td>
-              <td className={`${styles.num} ${styles.dim}`}>{r.v22}</td>
-              <td className={`${styles.num} ${styles.ours}`}>{r.v30}</td>
+              <td className={`${styles.num} ${styles.ours}`}>{r.v22}</td>
               <td className={`${styles.num} ${styles.dim}`}>{r.official}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <figcaption className={styles.caption}>
-        94 development charts from 81 songs (Lv ≥ 13.5 high-difficulty subset n = 37), journals 60, 64 &amp; 71. MPR 3.0
-        column shows the default Gold Precision (Locked) decoder; Expressive Joint hits 0.725 F1, 5.15 NPS, 0/94
-        infeasible, 5.71 hard/1k, and 8.12 inner-ring muri. Not the sealed 207-song test set.
+        94 development charts from 81 songs, journals 60 &amp; 64 (zero reranking). Lower is better except 32nd/slide/touch
+        shares (closer to official) and onset F1. Official style: split-half 95th percentile; elsewhere, official charts
+        under the same HandSim 2.1 checker. Not the sealed 207-song test set.
       </figcaption>
     </figure>
   );

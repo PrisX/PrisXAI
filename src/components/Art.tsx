@@ -21,8 +21,7 @@ export type Motif =
   | "arms"
   | "curve"
   | "slide"
-  | "dialogue"
-  | "maestro";
+  | "dialogue";
 
 const INK = "currentColor";
 
@@ -349,134 +348,6 @@ function Dialogue({ id }: { id: string }) {
   );
 }
 
-/**
- * MPR 3.0 Maestro. The eight-button ring inside a 200 Hz graduation: a locked 5 ms grid, with expressive
- * transient attacks rising off a hairline above it. Two slide arcs, one per hand and running in opposite
- * directions, cross in a vesica that just holds the clear centre sensor. The inner sensor ring, its octagram
- * and the centre are set at golden-ratio steps of the ring's radius.
- */
-function Maestro({ id }: { id: string }) {
-  const c = { x: 160, y: 122 };
-  const R = 92;
-  const PHI = (1 + Math.sqrt(5)) / 2;
-  const r1 = R / PHI;
-  const r2 = r1 / PHI;
-  const r3 = r2 / PHI;
-  const at = (r: number, deg: number): Point => {
-    const a = (deg * Math.PI) / 180;
-    return { x: round(c.x + r * Math.sin(a)), y: round(c.y - r * Math.cos(a)) };
-  };
-  const disc = (x: number, y: number, r: number) =>
-    `M${round(x - r)} ${round(y)}a${round(r)} ${round(r)} 0 1 0 ${round(2 * r)} 0a${round(r)} ${round(r)} 0 1 0 ${round(-2 * r)} 0Z`;
-  const deg = (b: number) => 22.5 + 45 * (b - 1);
-
-  // One tick per 5 ms, offset half a step so every 25th lands on a button.
-  const ticks = Array.from({ length: 200 }, (_, i) => {
-    const major = i % 25 === 12;
-    const mid = i % 5 === 2;
-    return { a: 1.8 * i + 0.9, len: major ? 6 : mid ? 4 : 2.4, w: major ? 1.1 : mid ? 0.6 : 0.45 };
-  });
-  // Attacks: a sharp onset and a short exponential decay, clockwise.
-  const onsets = [12, 25, 37, 50, 62, 81, 87, 112, 124, 137, 143, 162, 168, 187];
-  const spikes = onsets.flatMap((o, k) => {
-    const amp = o % 25 === 12 ? 9 : 3.5 + 4.5 * noise(k, 9);
-    return Array.from({ length: 6 }, (_, j) => ({ i: o + j, h: amp * Math.exp(-j / 1.7), j })).filter((s) => s.h > 1.1);
-  });
-  const base = R + 12.5;
-
-  // Each hand's slide is a circular arc from a button to its opposite-side neighbour, bowing past the centre to
-  // the golden circle r2; the two arcs cross and make a vesica around the clear centre.
-  const Rs = 78;
-  const ex = Rs * Math.sin(Math.PI / 8);
-  const ey = Rs * Math.cos(Math.PI / 8);
-  const d = (ex * ex + ey * ey - r2 * r2) / (2 * (ex + r2));
-  const rho = d + r2;
-  const T = Math.atan2(ey, d - ex);
-  const arc = (side: 1 | -1): Point[] =>
-    Array.from({ length: 48 }, (_, k) => {
-      const t = -T + (2 * T * k) / 47;
-      return { x: c.x - side * d + side * rho * Math.cos(t), y: c.y + side * rho * Math.sin(t) };
-    });
-  const left = arc(1);
-  const right = arc(-1);
-  const star = (p: Point) =>
-    Array.from({ length: 10 }, (_, k) => {
-      const r = k % 2 === 0 ? 9 : 3.8;
-      const a = (k * Math.PI) / 5 - Math.PI / 2;
-      return `${round(p.x + r * Math.cos(a))},${round(p.y + r * Math.sin(a))}`;
-    }).join(" ");
-  const octagram = [0, 3, 6, 1, 4, 7, 2, 5]
-    .map((k, n) => {
-      const p = at(r1, deg(k + 1));
-      return `${n ? "L" : "M"}${p.x} ${p.y}`;
-    })
-    .join("");
-  const octagon = [1, 2, 3, 4, 5, 6, 7, 8].map((b) => at(r2, deg(b) - 22.5)).map((p) => `${p.x},${p.y}`).join(" ");
-
-  return (
-    <g>
-      <mask id={`${id}-mm`}>
-        <circle cx={c.x} cy={c.y} r={R} fill="#fff" />
-        <circle cx={c.x - 20} cy={c.y - 16} r={R - 4} fill="#000" />
-      </mask>
-      <clipPath id={`${id}-v`}>
-        <circle cx={round(c.x - d)} cy={c.y} r={round(rho)} />
-      </clipPath>
-      <circle cx={c.x} cy={c.y} r={R} fill={`url(#${id}-h)`} mask={`url(#${id}-mm)`} />
-
-      {[1, 2, 3, 4, 5, 6, 7, 8].map((b) => {
-        const p = at(r3 + 3, deg(b));
-        const q = at(R - 8, deg(b));
-        return <line key={b} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={INK} strokeWidth="0.5" strokeDasharray="1.5 3" />;
-      })}
-      <circle cx={c.x} cy={c.y} r={round(r1)} fill="none" stroke={INK} strokeWidth="1" />
-      <path d={`${octagram}Z`} fill="none" stroke={INK} strokeWidth="0.7" strokeLinejoin="round" />
-      <polygon points={octagon} fill="none" stroke={INK} strokeWidth="0.5" />
-
-      <g clipPath={`url(#${id}-v)`}>
-        <path d={`${disc(c.x + d, c.y, rho)}${disc(c.x, c.y, r3)}`} fill={`url(#${id}-d)`} fillRule="evenodd" />
-      </g>
-      <circle cx={c.x} cy={c.y} r={round(r3)} fill="none" stroke={INK} strokeWidth="1.4" />
-      <circle cx={c.x} cy={c.y} r="2.2" fill={INK} />
-
-      {ticks.map((t, i) => {
-        const p = at(R + 5, t.a);
-        const q = at(R + 5 + t.len, t.a);
-        return <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={INK} strokeWidth={t.w} />;
-      })}
-      <circle cx={c.x} cy={c.y} r={base} fill="none" stroke={INK} strokeWidth="0.4" />
-      {spikes.map((s) => {
-        const a = 1.8 * s.i + 0.9;
-        const p = at(base + 1.2, a);
-        const q = at(base + 1.2 + s.h, a);
-        return <line key={s.i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={INK} strokeWidth={s.j === 0 ? 1.2 : 0.6} />;
-      })}
-
-      <circle cx={c.x} cy={c.y} r={R} fill="none" stroke={INK} strokeWidth="2.4" />
-      {[1, 2, 3, 4, 5, 6, 7, 8].map((b) => {
-        const p = at(R, deg(b));
-        return (
-          <rect key={b} x="-9" y="-3" width="18" height="6" rx="3" fill={INK} transform={`translate(${p.x} ${p.y}) rotate(${deg(b)})`} />
-        );
-      })}
-
-      <g opacity="0.42">
-        <Brush points={right} width={7} />
-        <polygon points={star(right[0])} fill="none" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-        <circle cx={round(right[47].x)} cy={round(right[47].y)} r="4.5" fill="none" stroke={INK} strokeWidth="1.6" />
-      </g>
-      <Brush points={left} width={7} />
-      <polygon points={star(left[0])} fill="none" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-      <circle cx={round(left[47].x)} cy={round(left[47].y)} r="4.5" fill="none" stroke={INK} strokeWidth="1.6" />
-
-      {[2, 6].map((b) => {
-        const p = at(r1, deg(b));
-        return <circle key={b} cx={p.x} cy={p.y} r="5.5" fill="none" stroke={INK} strokeWidth="1.6" />;
-      })}
-    </g>
-  );
-}
-
 /** A single engraved motif. With a label it is an image; without one it is decoration. */
 export function Plate({ motif, id, label, className }: { motif: Motif; id: string; label?: string; className?: string }) {
   return (
@@ -504,7 +375,6 @@ export function Plate({ motif, id, label, className }: { motif: Motif; id: strin
       {motif === "curve" && <Curve id={id} />}
       {motif === "slide" && <Slide />}
       {motif === "dialogue" && <Dialogue id={id} />}
-      {motif === "maestro" && <Maestro id={id} />}
     </svg>
   );
 }

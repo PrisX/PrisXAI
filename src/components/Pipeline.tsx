@@ -11,7 +11,7 @@ const MODELS = [
   {
     name: "MPR Aria",
     task: "When notes happen.",
-    body: "Hears the track through 200 Hz short-window transients, Mel-Band-RoFormer clean vocals, four stems, CQT-HPSS and MuQ, predicting a 13-channel onset prior and chorus climax curve.",
+    body: "Hears the track through Mel-Band-RoFormer vocal separation, four stems, CQT-HPSS and MuQ, predicting a 13-channel onset prior on the beat grid.",
     hue: "var(--ray-3)",
   },
   {
@@ -22,8 +22,8 @@ const MODELS = [
   },
   {
     name: "MPR Sonata",
-    task: "Both, with 88-dim hand vision.",
-    body: "In MPR 3.0 Maestro, Embodied Sonata 3.0 (98.6M) tracks an 88-dim hand comfort & 2D screen canvas at every token, supporting both Locked Precision and Expressive Joint rhythm modes.",
+    task: "Both, with embodied hands.",
+    body: "In MPR 2.2, Embodied Sonata Next v2 writes rhythm and placement together while tracking a 44-dim causal two-hand comfort field at every token.",
     hue: "var(--ray-4)",
   },
 ];
@@ -31,15 +31,15 @@ const MODELS = [
 type Line = { text: string; model: number; cmd?: boolean };
 
 const SESSION: Line[] = [
-  { text: "$ mpr aria-4.1 --song track.flac", model: 0, cmd: true },
-  { text: "  audio         200Hz transients + RoFormer + CQT + MuQ", model: 0 },
-  { text: "  onsets        4.1 + 4.0 v2 ensemble (0.7644 pure F1)", model: 0 },
+  { text: "$ mpr aria-next --song track.flac", model: 0, cmd: true },
+  { text: "  audio         RoFormer vocals + stems + CQT + MuQ", model: 0 },
+  { text: "  onsets        49.2M soup, 13-ch beat-grid prior", model: 0 },
   { text: "$ mpr cadence --onsets aria.out", model: 1, cmd: true },
   { text: "  notes         tap hold slide touch break", model: 1 },
-  { text: "  hands         two tracked, inner-ring rules on", model: 1 },
-  { text: "$ mpr sonata-3.0 --model mpr-3.0", model: 2, cmd: true },
-  { text: "  decoder       98.6M flagship, 88-dim HandCanvasV2", model: 2 },
-  { text: "  controls      Gold Precision (Locked/Joint + Era/Charter)", model: 2 },
+  { text: "  hands         two tracked, rules on", model: 1 },
+  { text: "$ mpr sonata-next --model mpr-2.2", model: 2, cmd: true },
+  { text: "  decoder       55.1M embodied, 44-dim hand field", model: 2 },
+  { text: "  controls      recommended (6 tunable knobs)", model: 2 },
   { text: "→ maidata.txt", model: -1 },
 ];
 const STARTS = SESSION.map((_, n) => SESSION.slice(0, n).reduce((sum, l) => sum + l.text.length + 1, 0));
