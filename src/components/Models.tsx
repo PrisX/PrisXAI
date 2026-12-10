@@ -3,13 +3,28 @@ import styles from "./Models.module.css";
 
 const MODELS = [
   {
-    name: "MPR 2.2",
+    name: "MPR 2.5",
     state: "Live default",
     live: true,
     featured: true,
+    art: { motif: "choreo" as Motif, tone: "var(--coral)" },
+    summary:
+      "Now the default on PrisX AI Platform. Pairs Aria 4.1 (200 Hz Transients + Mel-Band-RoFormer) with clean-slate ChoreoBase v2 Flagship (60.1M) — 2-Bar Slide-First ordering, explicit two-hand tokens, and 17-sensor 6-frame real-cabinet physics.",
+    rows: [
+      ["Trained models", "Aria 4.1 + ChoreoBase v2 Flagship (60.1M, Step 10k EMA)"],
+      ["Choreography", "2-Bar Slide-First + explicit L_/R_ & SWEEP_L/R tokens"],
+      ["Arcade safety (94 dev)", "HS3 infeasible 0.37 (−74% vs Off.); 0 THold overlaps; F1 0.713"],
+      ["Platform & speed", "6.4× faster CUDAGraph decode + embedded browser preview player"],
+    ],
+  },
+  {
+    name: "MPR 2.2",
+    state: "Previous available",
+    live: false,
+    featured: false,
     art: { motif: "ring" as Motif, tone: "var(--saffron)" },
     summary:
-      "Now the default on PrisX AI Platform (104.2M trained parameters, ~704M end-to-end with Mel-Band-RoFormer). Combines cleaner vocal separation, an embodied causal two-hand decoder, and six player-tunable chart controls.",
+      "Previous default (104.2M trained parameters across Aria Next v3 soup and Embodied Sonata Next v2), still selectable on PrisX AI Platform with its six chart tuning controls.",
     rows: [
       ["Trained models", "Aria Next v3 soup (49.2M) + Embodied Sonata Next v2 (55.1M)"],
       ["Audio front-end", "Mel-Band-RoFormer (228M) + CQT-HPSS + HTDemucs + MuQ-l8"],
@@ -24,26 +39,12 @@ const MODELS = [
     featured: false,
     art: { motif: "arms" as Motif, tone: "var(--sky)" },
     summary:
-      "Previous release (78.0M trained parameters across Aria 2.0 and Sonata 2.0 v2.1), still selectable on PrisX AI Platform for side-by-side comparison.",
+      "Earlier release (78.0M trained parameters across Aria 2.0 and Sonata 2.0 v2.1), still selectable on PrisX AI Platform for side-by-side comparison.",
     rows: [
       ["Trained models", "Aria 2.0 (25.4M) + Sonata 2.0 v2.1 (52.5M)"],
       ["Hand engine", "HandSim 2.0: 3D forearm DP + 550 ms sightread"],
       ["Base style distance", "0.64 on 94 dev charts (MPR 1.5: 4.31)"],
       ["Unplayable", "1 of 94 base / 0 of 94 reranked (MPR 1.5: 18)"],
-    ],
-  },
-  {
-    name: "MPR 1.5",
-    state: "Finished",
-    live: false,
-    featured: false,
-    art: { motif: "prism" as Motif, tone: "var(--moss)" },
-    summary: "The version in our report. Sonata writes rhythm and placement together, guided by Aria’s onset priors.",
-    rows: [
-      ["Decoder", "MPR Sonata, rhythm and notes in one pass"],
-      ["Onset prior", "MPR Aria, four-stem audio"],
-      ["Selection", "Eight candidates, the most playable kept"],
-      ["Evaluated on", "207 test songs never seen in training"],
     ],
   },
 ];

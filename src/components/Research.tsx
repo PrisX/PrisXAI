@@ -24,6 +24,7 @@ const ART: Record<string, { motif: Motif; tone: Tone; wide?: boolean; split?: bo
   "60 §3.6": { motif: "ring", tone: "moss" },
   "61": { motif: "arms", tone: "coral", wide: true },
   "64": { motif: "ring", tone: "saffron", wide: true },
+  "74": { motif: "choreo", tone: "coral", wide: true },
 };
 
 /** English summaries of journal entries. Every figure is taken from the entry it cites. */
@@ -141,6 +142,14 @@ const ENTRIES: { no: string; title: string; finding: string; detail: string }[] 
       "Mel-Band-RoFormer vocals + 4-phase sub-pixel Aria Next v3 (49.2M, oracle F1 0.774) and an embodied causal two-hand Sonata Next v2 (55.1M, val CE 0.4463) swept all five style families (MMD 0.54) and cut high-difficulty hand teleports by 78%.",
     detail:
       "Fixing a 25× survival-bias indexing bug (strict_future_surv) and adding zero-point density calibration (prior_logit_bias = +1.10) recovered full boss stamina (PANDORA 15.0 constant 14.49 vs official 14.44) and won 3/3 Lv 15.0 blind tests. Honest caveats: overall onset F1 is tied with MPR 2.0 (0.715 vs 0.718, p = 0.13) and slide prep rush rose alongside +12% more slides.",
+  },
+  {
+    no: "74",
+    title: "MPR 2.5: Clean-Slate ChoreoBase v2",
+    finding:
+      "Rebuilding the base model from scratch with 2-Bar Slide-First ordering, explicit L_/R_ & SWEEP hand tokens, and a 17-sensor 6-frame ArcadeState cut HandSim 3.0 infeasible spots by 74% (0.37 vs official 1.40) and awkwardness by 26% (0.312 vs 0.422) across all 94 dev charts.",
+    detail:
+      "Decoupled prior decoding (ps = 1.15, bs = 1.75) + Step 10,000 Modern DX Cooldown reached 0.713 onset F1 (single candidate, zero rerank), 2.3× DX Touch (1.3% → 3.0%), 27.5% unique slide shapes, 0.00 Touch Hold overlaps, and 0.00 tiny holds — while bucketed native CUDA Graphs sped up decoding 6.4× (0.000000 max diff). Stage-2 SFT (Re:MASTER escalation & peak chorus contrast) is paused while players evaluate this clean base.",
   },
 ];
 

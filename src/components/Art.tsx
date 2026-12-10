@@ -21,6 +21,7 @@ export type Motif =
   | "arms"
   | "curve"
   | "slide"
+  | "choreo"
   | "dialogue";
 
 const INK = "currentColor";
@@ -331,6 +332,120 @@ function Slide() {
   );
 }
 
+/** MPR 2.5 (ChoreoBase v2): 17-sensor ring, 2-bar slide-first sweep, and two-hand L/R choreography. */
+function Choreo({ id }: { id: string }) {
+  const c = { x: 160, y: 120 };
+  const starAt = (cx: number, cy: number, outer: number, inner: number) =>
+    Array.from({ length: 10 }, (_, k) => {
+      const r = k % 2 === 0 ? outer : inner;
+      const a = (k * Math.PI) / 5 - Math.PI / 2;
+      return `${round(cx + r * Math.cos(a))},${round(cy + r * Math.sin(a))}`;
+    }).join(" ");
+
+  const s1 = onRing(c, 74, 7);
+  const e1 = onRing(c, 74, 3);
+  const s2 = onRing(c, 74, 1);
+  const e2 = onRing(c, 74, 5);
+  const tR1 = onRing(c, 74, 2);
+  const tR2 = onRing(c, 74, 4);
+  const tL1 = onRing(c, 74, 6);
+
+  // Inner 17-sensor octagon (B-zone boundary)
+  const innerOct = [1, 2, 3, 4, 5, 6, 7, 8]
+    .map((b) => {
+      const p = onRing(c, 46, b);
+      return `${round(p.x)},${round(p.y)}`;
+    })
+    .join(" ");
+
+  return (
+    <g>
+      {/* Hatched slide sweep crescent between outer ring (r=86) and inner guide (r=58) */}
+      <path
+        d={`M ${round(s1.x)} ${round(s1.y)} A 74 74 0 0 1 ${round(e1.x)} ${round(e1.y)} L ${round(onRing(c, 52, 3).x)} ${round(onRing(c, 52, 3).y)} A 52 52 0 0 0 ${round(onRing(c, 52, 7).x)} ${round(onRing(c, 52, 7).y)} Z`}
+        fill={`url(#${id}-h)`}
+        opacity="0.85"
+      />
+      {/* Secondary lower sweep hatch */}
+      <path
+        d={`M ${round(s2.x)} ${round(s2.y)} Q ${c.x + 12} ${c.y + 42} ${round(e2.x)} ${round(e2.y)} L ${round(onRing(c, 54, 5).x)} ${round(onRing(c, 54, 5).y)} Q ${c.x + 4} ${c.y + 24} ${round(onRing(c, 54, 1).x)} ${round(onRing(c, 54, 1).y)} Z`}
+        fill={`url(#${id}-d)`}
+        opacity="0.45"
+      />
+
+      {/* Cabinet outer ring & 17-sensor inner geometry (A/B/C zones) */}
+      <circle cx={c.x} cy={c.y} r="94" fill="none" stroke={INK} strokeWidth="2.2" />
+      <circle cx={c.x} cy={c.y} r="74" fill="none" stroke={INK} strokeWidth="0.8" opacity="0.55" />
+      <polygon points={innerOct} fill="none" stroke={INK} strokeWidth="0.9" strokeDasharray="2 3" opacity="0.65" />
+      <circle cx={c.x} cy={c.y} r="14" fill={`url(#${id}-h)`} stroke={INK} strokeWidth="1.4" />
+      <circle cx={c.x} cy={c.y} r="4.5" fill={INK} />
+
+      {/* 8 arcade outer button capsules */}
+      {[1, 2, 3, 4, 5, 6, 7, 8].map((b) => {
+        const p = onRing(c, 94, b);
+        const inner = onRing(c, 46, b);
+        return (
+          <g key={b}>
+            <line
+              x1={round(inner.x)}
+              y1={round(inner.y)}
+              x2={round(onRing(c, 84, b).x)}
+              y2={round(onRing(c, 84, b).y)}
+              stroke={INK}
+              strokeWidth="0.55"
+              strokeDasharray="1.5 3"
+              opacity="0.5"
+            />
+            <rect
+              x="-8"
+              y="-2.6"
+              width="16"
+              height="5.2"
+              rx="2.6"
+              fill={INK}
+              transform={`translate(${round(p.x)} ${round(p.y)}) rotate(${22.5 + 45 * (b - 1)})`}
+            />
+          </g>
+        );
+      })}
+
+      {/* Primary Slide-First sweeping arc (Button 7 -> 3) */}
+      <path
+        d={`M ${round(s1.x)} ${round(s1.y)} A 74 74 0 0 1 ${round(e1.x)} ${round(e1.y)}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth="3.2"
+        strokeDasharray="3 7"
+        strokeLinecap="round"
+      />
+      {/* Counter-sweep curved slide (Button 1 -> 5) */}
+      <path
+        d={`M ${round(s2.x)} ${round(s2.y)} Q ${c.x + 8} ${c.y + 34} ${round(e2.x)} ${round(e2.y)}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth="2.2"
+        strokeDasharray="2 6"
+        strokeLinecap="round"
+      />
+
+      {/* Star heads & slide endpoints */}
+      <polygon points={starAt(s1.x, s1.y, 16, 6.8)} fill={INK} />
+      <polygon points={starAt(s2.x, s2.y, 12, 5.2)} fill="none" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <circle cx={round(e1.x)} cy={round(e1.y)} r="8.5" fill="none" stroke={INK} strokeWidth="2.4" />
+      <circle cx={round(e1.x)} cy={round(e1.y)} r="3" fill={INK} />
+      <circle cx={round(e2.x)} cy={round(e2.y)} r="6.5" fill="none" stroke={INK} strokeWidth="2" />
+
+      {/* Explicit two-hand counter-tap nodes (6-frame clearance halo) */}
+      {[tR1, tR2, tL1].map((pt, idx) => (
+        <g key={idx}>
+          <circle cx={round(pt.x)} cy={round(pt.y)} r="10.5" fill="none" stroke={INK} strokeWidth="0.9" strokeDasharray="2 2.5" />
+          <circle cx={round(pt.x)} cy={round(pt.y)} r="5.5" fill={idx === 2 ? INK : "none"} stroke={INK} strokeWidth="2" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
 /** A visual-novel scene: two figures above a dialogue box with a name tab. */
 function Dialogue({ id }: { id: string }) {
   return (
@@ -374,6 +489,7 @@ export function Plate({ motif, id, label, className }: { motif: Motif; id: strin
       {motif === "arms" && <Arms id={id} />}
       {motif === "curve" && <Curve id={id} />}
       {motif === "slide" && <Slide />}
+      {motif === "choreo" && <Choreo id={id} />}
       {motif === "dialogue" && <Dialogue id={id} />}
     </svg>
   );

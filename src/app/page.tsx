@@ -130,49 +130,50 @@ export default function Home() {
 
         <section id="latest" className={styles.section} aria-labelledby="latest-title">
           <article className={styles.feature} data-reveal="up">
-            <div className={styles.featureArt} style={{ background: "var(--saffron)" }} aria-hidden="true">
-              <Plate motif="ring" id="feat" className={styles.featurePlate} />
+            <div className={styles.featureArt} style={{ background: "var(--coral)" }} aria-hidden="true">
+              <Plate motif="choreo" id="feat" className={styles.featurePlate} />
             </div>
             <div className={styles.featureText}>
               <h2 id="latest-title" className={styles.h2}>
-                <span className="hl-lead">MPR 2.2 is live.</span>{" "}
-                <span className="hl-rest">Embodied hands, cleaner ears, tunable charts.</span>
+                <span className="hl-lead">MPR 2.5 is live.</span>{" "}
+                <span className="hl-rest">Clean-slate ChoreoBase v2, 17-sensor physics, and an in-browser player.</span>
               </h2>
               <p className={styles.lede}>
-                Aria Next v3 (Mel-Band-RoFormer vocals, 49.2M) and Embodied Sonata Next v2 (44-dim causal hand comfort
-                field, 55.1M) are now the default on PrisX AI Platform — with six player-tunable chart controls.
+                Aria 4.1 (200 Hz Transients + Mel-Band-RoFormer) and clean-slate ChoreoBase v2 Flagship (60.1M, 2-Bar
+                Slide-First + explicit L/R hand tokens) are now the default on PrisX AI Platform — alongside an embedded
+                chart preview player.
               </p>
               <dl className={styles.featureStats}>
                 <div>
-                  <dt>Style distance (94 dev charts)</dt>
+                  <dt>HandSim 3.0 infeasible (94 dev)</dt>
                   <dd>
-                    <s>0.64</s> 0.54
+                    <s>1.40</s> 0.37
                   </dd>
                 </div>
                 <div>
-                  <dt>High-diff hand teleports (Lv ≥ 13.5)</dt>
+                  <dt>HandSim 3.0 awkwardness (94 dev)</dt>
                   <dd>
-                    <s>0.047</s> 0.0105
+                    <s>0.422</s> 0.312
                   </dd>
                 </div>
                 <div>
-                  <dt>Constant MAE (Lv 14.5–15)</dt>
+                  <dt>Single-step KV decode (CUDAGraph)</dt>
                   <dd>
-                    <s>0.47</s> 0.40
+                    <s>13.6 ms</s> 2.13 ms
                   </dd>
                 </div>
               </dl>
               <p className={styles.featureNote}>
-                Struck through: MPR 2.0. Development set only (journal 64); overall onset F1 is statistically tied
-                (0.715 vs 0.718) and the sealed 207-song test set remains untouched.
+                Struck through: official chart mean on the same 94 dev charts (infeasible &amp; awkwardness) and eager
+                PyTorch decoding. Pure pretrained base (zero SFT/RLHF yet); sealed 207-song test set remains untouched.
               </p>
               <div className={styles.featureActions}>
-                <Link href="/news/mpr-2-2" className={`${site.pill} ${site.pillLight}`}>
+                <Link href="/news/mpr-2-5" className={`${site.pill} ${site.pillLight}`}>
                   Read the release post
                   <Arrow />
                 </Link>
-                <a href="#compare" className={`${site.pill} ${site.pillDark}`}>
-                  See the comparison
+                <a href="https://platform.prisx.tech" className={`${site.pill} ${site.pillDark}`}>
+                  Try on Platform
                 </a>
               </div>
             </div>
@@ -279,7 +280,7 @@ export default function Home() {
 
         <section id="status" className={styles.section} aria-labelledby="status-title">
           <div className={styles.head}>
-            <Heading id="status-title" lead="Where it stands." rest="MPR 2.2 live, earlier models on record." />
+            <Heading id="status-title" lead="Where it stands." rest="MPR 2.5 live, earlier models on record." />
             <p className={styles.lede} data-reveal="blur" style={{ ["--d" as string]: "200ms" }}>
               Trained on maimai charts only.
             </p>

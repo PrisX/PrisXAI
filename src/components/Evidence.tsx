@@ -34,6 +34,14 @@ const BLIND_TESTS: { a: string; b: string; result: Result; verdict: string; sour
       "Won all 3 Lv 15.0 boss songs on stamina and hand flow; tied on 14.0; sparser fine detail on one 14.3 chorus inspired tunable controls.",
     source: "Journal 64",
   },
+  {
+    a: "MPR 2.5 (10k)",
+    b: "ChoreoBase v2 (8k)",
+    result: "a",
+    verdict:
+      "Clear win on Cross†Over MASTER 14.2: cleaner slide choreography and denser second-chorus 1/16 phrasing after Modern DX Cooldown + decoupled prior. Re:MASTER escalation kept for Stage-2 SFT.",
+    source: "Journal 74",
+  },
 ];
 
 export function BlindTests() {

@@ -398,8 +398,321 @@ function DensityConstantFigure() {
   );
 }
 
+function Mpr25ArchitectureFigure() {
+  const stages = [
+    {
+      x: 16,
+      w: 184,
+      tag: "1 · Ears",
+      title: "Aria 4.1 Prior",
+      lines: ["Mel-Band-RoFormer vocals", "200 Hz Transients + CQT", "13-ch beat-grid onsets"],
+    },
+    {
+      x: 226,
+      w: 188,
+      tag: "2 · Choreography",
+      title: "ChoreoBase v2 (60.1M)",
+      lines: ["2-Bar Slide-First ordering", "Explicit L_/R_ & SWEEP", "Modern DX Cooldown (10k)"],
+    },
+    {
+      x: 440,
+      w: 184,
+      tag: "3 · Cabinet State",
+      title: "17-Sensor ArcadeState",
+      lines: ["A1–A8 / B1–B8 / C live map", "6-frame (100 ms) pre-slide", "0 Touch Hold overlap"],
+    },
+  ];
+
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.head}>
+        <h3 className={styles.title}>MPR 2.5 clean-slate architecture (zero post-training)</h3>
+      </div>
+
+      <svg
+        viewBox="0 0 640 166"
+        className={styles.svg}
+        role="img"
+        aria-label="Three-stage diagram of MPR 2.5: Aria 4.1 audio front-end feeding ChoreoBase v2 60.1M with 2-Bar Slide-First and explicit two-hand tokens, synchronized with a 17-sensor 6-frame ArcadeState loop."
+      >
+        {stages.map((s, idx) => (
+          <g key={s.title}>
+            <rect
+              x={s.x}
+              y="14"
+              width={s.w}
+              height="108"
+              rx="8"
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity={idx === 1 ? 0.42 : 0.2}
+              strokeWidth={idx === 1 ? 1.5 : 1}
+            />
+            <text x={s.x + 14} y="34" className={styles.axisLabel}>
+              {s.tag}
+            </text>
+            <text x={s.x + 14} y="54" className={styles.rowLabelBold}>
+              {s.title}
+            </text>
+            {s.lines.map((line, li) => (
+              <text key={line} x={s.x + 14} y={76 + li * 16} className={styles.valMuted}>
+                {line}
+              </text>
+            ))}
+            {idx < 2 && (
+              <path
+                d={`M ${s.x + s.w + 4} 68 L ${stages[idx + 1].x - 4} 68 M ${stages[idx + 1].x - 9} 63 L ${stages[idx + 1].x - 4} 68 L ${stages[idx + 1].x - 9} 73`}
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.45"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            )}
+          </g>
+        ))}
+
+        {/* Causal feedback loop from ArcadeState back to ChoreoBase v2 */}
+        <path
+          d="M 532 122 L 532 146 L 320 146 L 320 124 M 315 129 L 320 124 L 325 129"
+          fill="none"
+          stroke="var(--coral)"
+          strokeWidth="1.5"
+          strokeDasharray="4 3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <text x="426" y="160" textAnchor="middle" className={styles.axisLabel}>
+          exact same ArcadeState updated during training &amp; decoding (0.0 train-decode drift)
+        </text>
+      </svg>
+
+      <figcaption className={styles.caption}>
+        <strong>Fig. 1.</strong> MPR 2.5 replaces post-hoc hand guessing with an explicit token-level choreography
+        stream: slides are planned first across 2-bar phrases, each tap and sweep commits its hand (L/R), and the
+        17-sensor 6-frame cabinet state feeds back identically in training and inference.
+      </figcaption>
+    </figure>
+  );
+}
+
+function Mpr25ArcadeSafetyFigure() {
+  const rows = [
+    {
+      label: "HandSim 3.0 infeasible / chart",
+      v25: 0.37,
+      off: 1.4,
+      max: 1.65,
+      fmt: (n: number) => n.toFixed(2),
+      note: "−74% vs Official",
+    },
+    {
+      label: "HandSim 3.0 awkwardness",
+      v25: 0.312,
+      off: 0.422,
+      max: 0.5,
+      fmt: (n: number) => n.toFixed(3),
+      note: "−26% vs Official",
+    },
+    {
+      label: "VM visual overload / chart",
+      v25: 0.68,
+      off: 4.16,
+      max: 4.8,
+      fmt: (n: number) => n.toFixed(2),
+      note: "−84% vs Official",
+    },
+    {
+      label: "Release-order traps (/1k)",
+      v25: 1.64,
+      off: 3.01,
+      max: 3.6,
+      fmt: (n: number) => n.toFixed(2),
+      note: "−46% vs Official",
+    },
+    {
+      label: "Active-sensor skips (/1k)",
+      v25: 15.6,
+      off: 23.9,
+      max: 27.0,
+      fmt: (n: number) => n.toFixed(1),
+      note: "−35% vs Official",
+    },
+    {
+      label: "Hard collisions (/1k)",
+      v25: 15.75,
+      off: 18.91,
+      max: 22.0,
+      fmt: (n: number) => n.toFixed(2),
+      note: "−17% vs Official",
+    },
+    {
+      label: "6-frame inner-muri (/1k)",
+      v25: 4.39,
+      off: 4.51,
+      max: 5.5,
+      fmt: (n: number) => n.toFixed(2),
+      note: "−3% vs Official",
+    },
+  ];
+
+  const left = 196;
+  const width = 270;
+  const rowH = 42;
+  const top = 16;
+  const h = top + rows.length * rowH + 12;
+
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.head}>
+        <h3 className={styles.title}>17-sensor real-cabinet audit (94 dev charts, lower is better)</h3>
+        <div className={styles.legend} aria-hidden="true">
+          <span>
+            <i className={styles.swatchNew} /> ChoreoBase v2 (60.1M, 1 cand.)
+          </span>
+          <span>
+            <i className={styles.tickRef} /> Official chart mean
+          </span>
+        </div>
+      </div>
+
+      <svg
+        viewBox={`0 0 640 ${h}`}
+        className={styles.svg}
+        role="img"
+        aria-label="Real-cabinet 17-sensor physics comparison of ChoreoBase v2 against official charts across 94 development charts."
+      >
+        {rows.map((r, i) => {
+          const y = top + i * rowH;
+          const x = (v: number) => left + (v / r.max) * width;
+          const xOff = x(r.off);
+          return (
+            <g key={r.label}>
+              {i > 0 && <line x1="0" y1={y - 6} x2="640" y2={y - 6} className={styles.rowRule} />}
+              <text x="0" y={y + 18} className={styles.rowLabel}>
+                {r.label}
+              </text>
+              <rect x={left} y={y + 16} width={Math.max(2, xOff - left)} height="6" rx="1.5" className={styles.barOld} />
+              <rect x={left} y={y + 4} width={Math.max(2, x(r.v25) - left)} height="10" rx="1.5" className={styles.barNew} />
+              <line x1={xOff} y1={y + 2} x2={xOff} y2={y + 25} className={styles.offNotch} />
+              <text x="480" y={y + 14} className={styles.valPrimary}>
+                {r.fmt(r.v25)} <tspan className={styles.valMuted}>/ {r.fmt(r.off)}</tspan>
+              </text>
+              <text x="636" y={y + 27} textAnchor="end" className={styles.deltaGood}>
+                {r.note}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      <figcaption className={styles.caption}>
+        <strong>Fig. 2.</strong> Full 94-chart development split audit of the shipped MPR 2.5 checkpoint (
+        <code>eval_dev94_mpr25.json</code>, Step 10,000, single candidate, zero post-training) under our 17-sensor
+        6-frame cabinet simulator and HandSim 3.0. MPR 2.5 beats official charts across every safety and hand-flow
+        metric while keeping chord rate (28.4% vs 28.7%) and unique slide shapes (27.5% vs 27.8%) right on official.
+      </figcaption>
+    </figure>
+  );
+}
+
+function Mpr25ChoreoMetricsFigure() {
+  const cards = [
+    {
+      k: "Onset F1 (all 94 dev, 1 cand.)",
+      v25: "0.713",
+      vPrev: "0.707 (8k)",
+      ref: "Ratio 1.03 · zero rerank",
+      pctNow: 91,
+      pctPrev: 88,
+    },
+    {
+      k: "16th-note stream share (94 dev)",
+      v25: "9.5%",
+      vPrev: "8.0% (8k)",
+      ref: "Official: 13.3%",
+      pctNow: 71,
+      pctPrev: 60,
+    },
+    {
+      k: "DX Touch share (94 dev)",
+      v25: "3.0%",
+      vPrev: "1.3% (8k)",
+      ref: "2.3× jump · Official 6.5%",
+      pctNow: 46,
+      pctPrev: 20,
+    },
+    {
+      k: "Unique slide shapes (94 dev)",
+      v25: "27.5%",
+      vPrev: "25.7% (8k)",
+      ref: "Official: 27.8%",
+      pctNow: 99,
+      pctPrev: 92,
+    },
+    {
+      k: "Touch Hold overlaps & tiny holds",
+      v25: "0.00",
+      vPrev: "0.00 (8k)",
+      ref: "0 / 94 charts (Off. 1.35 tiny)",
+      pctNow: 100,
+      pctPrev: 100,
+    },
+    {
+      k: "Single-step KV latency (CUDAGraph)",
+      v25: "2.13 ms",
+      vPrev: "13.57 ms",
+      ref: "6.4× faster · 0.000000 diff",
+      pctNow: 16,
+      pctPrev: 100,
+    },
+  ];
+
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.head}>
+        <h3 className={styles.title}>Step 10k Modern DX Cooldown lift &amp; CUDA Graph speedup (94 dev charts)</h3>
+      </div>
+
+      <div className={styles.metricGrid}>
+        {cards.map((m) => (
+          <div key={m.k} className={styles.metricCard}>
+            <span className={styles.metricLabel}>{m.k}</span>
+            <div className={styles.metricNums}>
+              <strong className={styles.metricNow}>{m.v25}</strong>
+              <span className={styles.metricWas}>vs {m.vPrev}</span>
+            </div>
+            <div className={styles.miniBars} aria-hidden="true">
+              <span className={styles.miniTrack}>
+                <i className={styles.miniFillNew} style={{ width: `${m.pctNow}%` }} />
+              </span>
+              <span className={styles.miniTrack}>
+                <i className={styles.miniFillOld} style={{ width: `${m.pctPrev}%` }} />
+              </span>
+            </div>
+            <span className={styles.metricRef}>{m.ref}</span>
+          </div>
+        ))}
+      </div>
+
+      <figcaption className={styles.caption}>
+        <strong>Fig. 3.</strong> Full 94-chart development split comparison of shipped Step 10,000 (
+        <code>eval_dev94_mpr25.json</code>) against Step 8,000 (<code>eval_dev94_best_ema.json</code>), plus lossless
+        native CUDA Graph KV decode benchmark on GPU (<code>max_diff = 0.000000</code>).
+      </figcaption>
+    </figure>
+  );
+}
+
 export function NewsFigure({ id }: { id: string }) {
   switch (id) {
+    case "mpr25-architecture":
+      return <Mpr25ArchitectureFigure />;
+    case "mpr25-arcade-safety":
+      return <Mpr25ArcadeSafetyFigure />;
+    case "mpr25-choreo-metrics":
+      return <Mpr25ChoreoMetricsFigure />;
     case "mpr22-aria-subdivisions":
       return <AriaSubdivisionsFigure />;
     case "mpr22-style-mmd":

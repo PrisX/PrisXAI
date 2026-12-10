@@ -11,19 +11,19 @@ const MODELS = [
   {
     name: "MPR Aria",
     task: "When notes happen.",
-    body: "Hears the track through Mel-Band-RoFormer vocal separation, four stems, CQT-HPSS and MuQ, predicting a 13-channel onset prior on the beat grid.",
+    body: "Hears the track through Mel-Band-RoFormer vocal separation, 200 Hz Transients, four stems, CQT-HPSS and MuQ, predicting a 13-channel onset prior on the beat grid.",
     hue: "var(--ray-3)",
   },
   {
     name: "MPR Cadence",
     task: "What and where, for two hands.",
-    body: "Turns each onset into a tap, hold, slide, touch or break on a button or sensor, tracking both hands as it writes.",
+    body: "Our original placement decoder that proved two-hand tracking and explicit playability rules before rhythm and placement merged.",
     hue: "var(--ray-1)",
   },
   {
-    name: "MPR Sonata",
-    task: "Both, with embodied hands.",
-    body: "In MPR 2.2, Embodied Sonata Next v2 writes rhythm and placement together while tracking a 44-dim causal two-hand comfort field at every token.",
+    name: "ChoreoBase v2",
+    task: "Slide-first, with 17-sensor physics.",
+    body: "In MPR 2.5, ChoreoBase v2 (60.1M) plans 2-bar slides first, emits explicit L/R tap and sweep hands, and tracks a 17-sensor 6-frame real-cabinet state at every token.",
     hue: "var(--ray-4)",
   },
 ];
@@ -31,16 +31,14 @@ const MODELS = [
 type Line = { text: string; model: number; cmd?: boolean };
 
 const SESSION: Line[] = [
-  { text: "$ mpr aria-next --song track.flac", model: 0, cmd: true },
-  { text: "  audio         RoFormer vocals + stems + CQT + MuQ", model: 0 },
-  { text: "  onsets        49.2M soup, 13-ch beat-grid prior", model: 0 },
-  { text: "$ mpr cadence --onsets aria.out", model: 1, cmd: true },
-  { text: "  notes         tap hold slide touch break", model: 1 },
-  { text: "  hands         two tracked, rules on", model: 1 },
-  { text: "$ mpr sonata-next --model mpr-2.2", model: 2, cmd: true },
-  { text: "  decoder       55.1M embodied, 44-dim hand field", model: 2 },
-  { text: "  controls      recommended (6 tunable knobs)", model: 2 },
-  { text: "→ maidata.txt", model: -1 },
+  { text: "$ mpr aria-4.1 --song track.flac", model: 0, cmd: true },
+  { text: "  audio         RoFormer vocals + 200Hz transients + CQT", model: 0 },
+  { text: "  onsets        13-ch beat-grid prior, refine=0", model: 0 },
+  { text: "$ mpr choreobase-v2 --model mpr-2.5", model: 2, cmd: true },
+  { text: "  order         2-bar slide-first + L_/R_ & SWEEP_L/R", model: 2 },
+  { text: "  cabinet       17-sensor 6-frame ArcadeState (0.0 drift)", model: 2 },
+  { text: "  select        rhythm-first + anti-monotony + HS3 audit", model: 2 },
+  { text: "→ maidata.txt (ready to preview or download)", model: -1 },
 ];
 const STARTS = SESSION.map((_, n) => SESSION.slice(0, n).reduce((sum, l) => sum + l.text.length + 1, 0));
 const TOTAL = STARTS[STARTS.length - 1] + SESSION[SESSION.length - 1].text.length;
