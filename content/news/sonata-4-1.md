@@ -1,8 +1,8 @@
 ---
-title: Sonata 4.1 SFT: 4-bar Slide-First, 33-sensor physics, and the RLHF Arena
+title: MPR 4.1 · Sonata 4.1 SFT: 4-bar Slide-First, 33-sensor physics, and the RLHF Arena
 date: 2026-12-17
 category: Release
-summary: Sonata 4.1 SFT (124M) replaces MPR 2.x as the default on PrisX AI Platform alongside Sonata 4.1 Base — reaching 0/16 infeasible charts, 0.290 median HandSim 3.0 awkwardness, and −53% strict slide defects on Eval v2.1, while opening the RLHF Arena for blind 4-bar preference and simai edit collection.
+summary: MPR 4.1 (Aria 4.1 + Sonata 4.1 SFT, 124M) replaces MPR 2.x as the default on PrisX AI Platform alongside Sonata 4.1 Base — reaching 0/16 infeasible charts, 0.290 median HandSim 3.0 awkwardness, and −53% strict slide defects on Eval v2.1, while opening the RLHF Arena for blind 4-bar preference and simai edit collection.
 motif: choreo
 tone: coral
 ---
@@ -42,7 +42,7 @@ That feedback maps directly onto how Sonata 4.1 generates charts. Because Sonata
 
 ## How the RLHF Arena works on Platform
 
-Inside [**RLHF Arena**](https://platform.prisx.tech/rlhf), signed-in closed-beta players review pre-generated 4-bar blind clips (randomly swapping Version A and Version B so model identities stay hidden until submission):
+Inside [**RLHF Arena**](https://platform.prisx.tech/rlhf), signed-in closed-beta players review 4-bar blind clips — served instantly from the live pool or generated on demand in ~12 seconds on our warm GPU worker (randomly swapping Version A and Version B so model identities stay hidden until submission):
 
 - **Blind A/B vote (`+$1.00` credits · 1×):** watch at least 3 seconds of both Version A and Version B in the embedded `Web mai Chart X` player, choose which feels better (or mark a tie / both need work), and optionally tag why.
 - **Edit from A or B (`+$5.00` credits · 5×):** load either candidate's 4-bar `simai` snippet into the live editor, tweak the phrasing, press `Ctrl+Enter` to preview your edit immediately on the cabinet canvas, and audit it with live CPU HandSim 3.0 + Strict Slide Auditor checks.

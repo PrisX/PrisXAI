@@ -74,8 +74,8 @@ const STEPS = [
     body: "Cadence decides what each note is and where it goes: tap, hold, slide, touch or break, which button or sensor, and the shape of each slide. It tracks both hands as it writes, and rules taken from play-testers block patterns players find unplayable.",
   },
   {
-    name: "MPR Sonata + HandSim 2.0",
-    body: "In MPR 1.5 and 2.0, Sonata writes rhythm and placement together in one decoder. It drafts multiple candidates, scores hand flow and 550 ms sightreading with HandSim 2.0, and keeps a clean simai file ready for a player.",
+    name: "MPR Sonata 4.1 + HandSim 3.0",
+    body: "In MPR 4.1, Sonata 4.1 SFT (124M) writes 4-bar Slide-First phrases with explicit L/R hands and a 33-sensor real-cabinet state, audited live by HandSim 3.0 and the Strict Slide Auditor into a clean simai file.",
   },
 ] as const;
 
@@ -258,7 +258,7 @@ export function HowItWorks() {
             <g clipPath="url(#hiw-c3)" className={styles.layer}>
               <path d={KEPT} className={styles.kept} />
               <text x={nx(59.5) - 72} y={LANE_Y(8) + 26} textAnchor="end" className={styles.keptLabel}>
-                kept: 1 of 6, checked by HandSim 2.0
+                audited by HandSim 3.0 · 33-sensor physics
               </text>
               <text x={X0} y={SIMAI_Y} className={styles.simai} textLength={X1 - X0} lengthAdjust="spacingAndGlyphs">
                 {SIMAI}

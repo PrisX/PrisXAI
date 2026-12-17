@@ -24,7 +24,8 @@ const ART: Record<string, { motif: Motif; tone: Tone; wide?: boolean; split?: bo
   "60 §3.6": { motif: "ring", tone: "moss" },
   "61": { motif: "arms", tone: "coral", wide: true },
   "64": { motif: "ring", tone: "saffron", wide: true },
-  "74": { motif: "choreo", tone: "coral", wide: true },
+  "74": { motif: "slide", tone: "sky", wide: true },
+  "75": { motif: "choreo", tone: "coral", wide: true },
 };
 
 /** English summaries of journal entries. Every figure is taken from the entry it cites. */
@@ -150,6 +151,14 @@ const ENTRIES: { no: string; title: string; finding: string; detail: string }[] 
       "Rebuilding the base model from scratch with 2-Bar Slide-First ordering, explicit L_/R_ & SWEEP hand tokens, and a 17-sensor 6-frame ArcadeState cut HandSim 3.0 infeasible spots by 74% (0.37 vs official 1.40) and awkwardness by 26% (0.312 vs 0.422) across all 94 dev charts.",
     detail:
       "Decoupled prior decoding (ps = 1.15, bs = 1.75) + Step 10,000 Modern DX Cooldown reached 0.713 onset F1 (single candidate, zero rerank), 2.3× DX Touch (1.3% → 3.0%), 27.5% unique slide shapes, 0.00 Touch Hold overlaps, and 0.00 tiny holds — while bucketed native CUDA Graphs sped up decoding 6.4× (0.000000 max diff). Stage-2 SFT (Re:MASTER escalation & peak chorus contrast) is paused while players evaluate this clean base.",
+  },
+  {
+    no: "75",
+    title: "MPR 4.1: Sonata 4.1 SFT & 33-Sensor Physics",
+    finding:
+      "Scaling to 124M parameters with 4-Bar Slide-First phrases, 33-sensor ArcadeStateV4, and curated Stage-2 SFT reached 0/16 infeasible charts, 0/16 multi-hand overloads, 0.290 median HandSim 3.0 awkwardness (vs GT 0.403), and −53% strict slide defects (5.05 vs Base 10.78) on Eval v2.1.",
+    detail:
+      "Four real-cabinet fixes discovered via playtesting — strict-prefix stacked slide guard (verified across 6,157 SEGA symmetric pairs), 120 ms slide-start sensor clearance, sub-65 ms micro-teleport/chord guards, and lookahead lane checks — cut worst-4-bar peak awkwardness by 63% vs GT (1.197 vs 3.214) and eliminated 9/9 mid-song SLIDE_PASS aborts. Veteran playtesters still spot subtle 2-tap lead-in and climax phrasing gaps, motivating the new 4-bar RLHF Arena for counterfactual Edit-DPO.",
   },
 ];
 

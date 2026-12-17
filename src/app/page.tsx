@@ -135,7 +135,7 @@ export default function Home() {
             </div>
             <div className={styles.featureText}>
               <h2 id="latest-title" className={styles.h2}>
-                <span className="hl-lead">Sonata 4.1 SFT is live.</span>{" "}
+                <span className="hl-lead">MPR 4.1 (Sonata 4.1 SFT) is live.</span>{" "}
                 <span className="hl-rest">4-bar Slide-First (124M), 33-sensor physics, and the RLHF Arena.</span>
               </h2>
               <p className={styles.lede}>
@@ -284,7 +284,7 @@ export default function Home() {
 
         <section id="status" className={styles.section} aria-labelledby="status-title">
           <div className={styles.head}>
-            <Heading id="status-title" lead="Where it stands." rest="Sonata 4.1 live, earlier generations retired." />
+            <Heading id="status-title" lead="Where it stands." rest="MPR 4.1 live, earlier generations retired." />
             <p className={styles.lede} data-reveal="blur" style={{ ["--d" as string]: "200ms" }}>
               Trained on maimai charts only. Codebase Apache-2.0; weights hosted on Platform.
             </p>

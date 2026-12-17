@@ -21,9 +21,9 @@ const MODELS = [
     hue: "var(--ray-1)",
   },
   {
-    name: "ChoreoBase v2",
-    task: "Slide-first, with 17-sensor physics.",
-    body: "In MPR 2.5, ChoreoBase v2 (60.1M) plans 2-bar slides first, emits explicit L/R tap and sweep hands, and tracks a 17-sensor 6-frame real-cabinet state at every token.",
+    name: "MPR Sonata 4.1",
+    task: "4-bar Slide-First, 33-sensor physics.",
+    body: "In MPR 4.1, Sonata 4.1 SFT (124M) plans 4-bar Slide-First phrases, emits explicit L/R tap and sweep hands, and tracks a 33-sensor ArcadeStateV4 with HandSim 3.0 at every token.",
     hue: "var(--ray-4)",
   },
 ];
@@ -34,10 +34,10 @@ const SESSION: Line[] = [
   { text: "$ mpr aria-4.1 --song track.flac", model: 0, cmd: true },
   { text: "  audio         RoFormer vocals + 200Hz transients + CQT", model: 0 },
   { text: "  onsets        13-ch beat-grid prior, refine=0", model: 0 },
-  { text: "$ mpr choreobase-v2 --model mpr-2.5", model: 2, cmd: true },
-  { text: "  order         2-bar slide-first + L_/R_ & SWEEP_L/R", model: 2 },
-  { text: "  cabinet       17-sensor 6-frame ArcadeState (0.0 drift)", model: 2 },
-  { text: "  select        rhythm-first + anti-monotony + HS3 audit", model: 2 },
+  { text: "$ mpr sonata-4.1 --model sonata-4.1-sft", model: 2, cmd: true },
+  { text: "  order         4-bar slide-first + L_/R_ & SWEEP_L/R", model: 2 },
+  { text: "  cabinet       33-sensor ArcadeStateV4 (0/16 infeasible)", model: 2 },
+  { text: "  audit         HandSim 3.0 + Strict Slide Auditor", model: 2 },
   { text: "→ maidata.txt (ready to preview or download)", model: -1 },
 ];
 const STARTS = SESSION.map((_, n) => SESSION.slice(0, n).reduce((sum, l) => sum + l.text.length + 1, 0));
