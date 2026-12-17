@@ -42,6 +42,14 @@ const BLIND_TESTS: { a: string; b: string; result: Result; verdict: string; sour
       "Clear win on Cross†Over MASTER 14.2: cleaner slide choreography and denser second-chorus 1/16 phrasing after Modern DX Cooldown + decoupled prior. Re:MASTER escalation kept for Stage-2 SFT.",
     source: "Journal 74",
   },
+  {
+    a: "Sonata 4.1 SFT",
+    b: "Sonata 4.1 Base",
+    result: "a",
+    verdict:
+      "0/16 infeasible and −53% strict slide defects on Eval v2.1; veteran playtest confirmed natural hand ordering and slide-to-alternating flow, while surfacing 2-tap lead-in phrasing now targeted by RLHF Arena.",
+    source: "Eval v2.1",
+  },
 ];
 
 export function BlindTests() {

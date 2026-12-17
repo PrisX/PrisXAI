@@ -135,43 +135,47 @@ export default function Home() {
             </div>
             <div className={styles.featureText}>
               <h2 id="latest-title" className={styles.h2}>
-                <span className="hl-lead">MPR 2.5 is live.</span>{" "}
-                <span className="hl-rest">Clean-slate ChoreoBase v2, 17-sensor physics, and an in-browser player.</span>
+                <span className="hl-lead">Sonata 4.1 SFT is live.</span>{" "}
+                <span className="hl-rest">4-bar Slide-First (124M), 33-sensor physics, and the RLHF Arena.</span>
               </h2>
               <p className={styles.lede}>
-                Aria 4.1 (200 Hz Transients + Mel-Band-RoFormer) and clean-slate ChoreoBase v2 Flagship (60.1M, 2-Bar
-                Slide-First + explicit L/R hand tokens) are now the default on PrisX AI Platform — alongside an embedded
-                chart preview player.
+                Aria 4.1 and Sonata 4.1 SFT (124M) replace earlier MPR 2.x models as the default on PrisX AI Platform
+                alongside Sonata 4.1 Base — paired with the new RLHF Arena where players compare 4-bar clips or fix
+                simai phrasing directly to earn credits.
               </p>
               <dl className={styles.featureStats}>
                 <div>
-                  <dt>HandSim 3.0 infeasible (94 dev)</dt>
+                  <dt>HandSim 3.0 awkwardness (p50)</dt>
                   <dd>
-                    <s>1.40</s> 0.37
+                    <s>0.403</s> 0.290
                   </dd>
                 </div>
                 <div>
-                  <dt>HandSim 3.0 awkwardness (94 dev)</dt>
+                  <dt>Worst 4-bar peak awkwardness</dt>
                   <dd>
-                    <s>0.422</s> 0.312
+                    <s>3.214</s> 1.197
                   </dd>
                 </div>
                 <div>
-                  <dt>Single-step KV decode (CUDAGraph)</dt>
+                  <dt>Strict slide defects (SFT vs Base)</dt>
                   <dd>
-                    <s>13.6 ms</s> 2.13 ms
+                    <s>10.78</s> 5.05
                   </dd>
                 </div>
               </dl>
               <p className={styles.featureNote}>
-                Struck through: official chart mean on the same 94 dev charts (infeasible &amp; awkwardness) and eager
-                PyTorch decoding. Pure pretrained base (zero SFT/RLHF yet); sealed 207-song test set remains untouched.
+                Struck through: official human GT on the 16-song Modern DX Eval v2.1 suite (awkwardness &amp; peak) and
+                Sonata 4.1 Base (strict slide defects). 0/16 infeasible charts, 0/16 overloads; sealed 207-song test set
+                remains untouched.
               </p>
               <div className={styles.featureActions}>
-                <Link href="/news/mpr-2-5" className={`${site.pill} ${site.pillLight}`}>
+                <Link href="/news/sonata-4-1" className={`${site.pill} ${site.pillLight}`}>
                   Read the release post
                   <Arrow />
                 </Link>
+                <a href="https://platform.prisx.tech/rlhf" className={`${site.pill} ${site.pillDark}`}>
+                  Open RLHF Arena
+                </a>
                 <a href="https://platform.prisx.tech" className={`${site.pill} ${site.pillDark}`}>
                   Try on Platform
                 </a>
@@ -280,9 +284,9 @@ export default function Home() {
 
         <section id="status" className={styles.section} aria-labelledby="status-title">
           <div className={styles.head}>
-            <Heading id="status-title" lead="Where it stands." rest="MPR 2.5 live, earlier models on record." />
+            <Heading id="status-title" lead="Where it stands." rest="Sonata 4.1 live, earlier generations retired." />
             <p className={styles.lede} data-reveal="blur" style={{ ["--d" as string]: "200ms" }}>
-              Trained on maimai charts only.
+              Trained on maimai charts only. Codebase Apache-2.0; weights hosted on Platform.
             </p>
           </div>
           <Models />

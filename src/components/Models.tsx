@@ -3,48 +3,48 @@ import styles from "./Models.module.css";
 
 const MODELS = [
   {
-    name: "MPR 2.5",
+    name: "Sonata 4.1 SFT",
     state: "Live default",
     live: true,
     featured: true,
     art: { motif: "choreo" as Motif, tone: "var(--coral)" },
     summary:
-      "Now the default on PrisX AI Platform. Pairs Aria 4.1 (200 Hz Transients + Mel-Band-RoFormer) with clean-slate ChoreoBase v2 Flagship (60.1M) — 2-Bar Slide-First ordering, explicit two-hand tokens, and 17-sensor 6-frame real-cabinet physics.",
+      "Now the default on PrisX AI Platform (`sonata-4.1-sft`). Pairs Aria 4.1 with Sonata 4.1 SFT (124M, 4-bar Slide-First, explicit L/R & SWEEP tokens, 33-sensor ArcadeStateV4) — fine-tuned on curated modern DX charts and aligned via the new RLHF Arena.",
     rows: [
-      ["Trained models", "Aria 4.1 + ChoreoBase v2 Flagship (60.1M, Step 10k EMA)"],
-      ["Choreography", "2-Bar Slide-First + explicit L_/R_ & SWEEP_L/R tokens"],
-      ["Arcade safety (94 dev)", "HS3 infeasible 0.37 (−74% vs Off.); 0 THold overlaps; F1 0.713"],
-      ["Platform & speed", "6.4× faster CUDAGraph decode + embedded browser preview player"],
+      ["Trained models", "Aria 4.1 + Sonata 4.1 SFT (123.95M, Stage-2 EMA)"],
+      ["Choreography", "4-Bar Slide-First + 33-sensor ArcadeStateV4 + HandSim 3.0"],
+      ["Eval v2.1 (16 DX)", "0/16 infeasible · 0/16 overload · awk 0.290 · strict −53%"],
+      ["Alignment & preview", "Live RLHF Arena ($1/$2/$3 no cap) + Web mai Chart X"],
     ],
   },
   {
-    name: "MPR 2.2",
-    state: "Previous available",
+    name: "Sonata 4.1 Base",
+    state: "Live selectable",
+    live: true,
+    featured: false,
+    art: { motif: "slide" as Motif, tone: "var(--sky)" },
+    summary:
+      "Pretrained 124M base model (`sonata-4.1`) selectable alongside SFT on PrisX AI Platform for broader stylistic variance across eras and blind A/B comparison.",
+    rows: [
+      ["Trained models", "Aria 4.1 + Sonata 4.1 Base (123.95M, Step 3k EMA)"],
+      ["Physics guards", "Same 33-sensor ArcadeStateV4 & Strict Slide Auditor"],
+      ["Eval v2.1 (16 DX)", "0/16 infeasible · awk 0.299 · Onset F1 0.704 · curv 31.8%"],
+      ["Use case", "Pre-SFT diversity, style exploration & blind A/B baselines"],
+    ],
+  },
+  {
+    name: "MPR 2.5 / 2.2 / 2.0",
+    state: "Retired · on record",
     live: false,
     featured: false,
     art: { motif: "ring" as Motif, tone: "var(--saffron)" },
     summary:
-      "Previous default (104.2M trained parameters across Aria Next v3 soup and Embodied Sonata Next v2), still selectable on PrisX AI Platform with its six chart tuning controls.",
+      "Earlier ChoreoBase v2 (60.1M), Embodied Sonata Next v2 (55.1M), and Sonata 2.0 generations have been retired from new chart creation on Platform. Historical charts and full benchmark posts stay on record.",
     rows: [
-      ["Trained models", "Aria Next v3 soup (49.2M) + Embodied Sonata Next v2 (55.1M)"],
-      ["Audio front-end", "Mel-Band-RoFormer (228M) + CQT-HPSS + HTDemucs + MuQ-l8"],
-      ["Style & hands (94 dev)", "MMD 0.54 (5/5 sweep); teleports −78%; bad jacks −41%"],
-      ["Platform controls", "4 presets + 6 tuning knobs (fine detail, density, touch, jacks)"],
-    ],
-  },
-  {
-    name: "MPR 2.0",
-    state: "Legacy available",
-    live: false,
-    featured: false,
-    art: { motif: "arms" as Motif, tone: "var(--sky)" },
-    summary:
-      "Earlier release (78.0M trained parameters across Aria 2.0 and Sonata 2.0 v2.1), still selectable on PrisX AI Platform for side-by-side comparison.",
-    rows: [
-      ["Trained models", "Aria 2.0 (25.4M) + Sonata 2.0 v2.1 (52.5M)"],
-      ["Hand engine", "HandSim 2.0: 3D forearm DP + 550 ms sightread"],
-      ["Base style distance", "0.64 on 94 dev charts (MPR 1.5: 4.31)"],
-      ["Unplayable", "1 of 94 base / 0 of 94 reranked (MPR 1.5: 18)"],
+      ["MPR 2.5 (60.1M)", "2-Bar Slide-First · 17-sensor physics · 6.4× CUDAGraph"],
+      ["MPR 2.2 (104.2M)", "Aria Next v3 + Embodied Sonata Next v2 · MMD 0.54"],
+      ["MPR 2.0 (78.0M)", "Aria 2.0 + Sonata 2.0 v2.1 + HandSim 2.0 rerank"],
+      ["Status", "Retired for new jobs · full logs archived in News"],
     ],
   },
 ];

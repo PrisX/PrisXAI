@@ -705,8 +705,284 @@ function Mpr25ChoreoMetricsFigure() {
   );
 }
 
+function Sonata41ArchitectureFigure() {
+  const stages = [
+    {
+      x: 16,
+      w: 184,
+      tag: "1 · Acoustics",
+      title: "Aria 4.1 Prior",
+      lines: ["Mel-Band-RoFormer vocals", "200 Hz Transients + CQT", "MuQ-L8 + 13-ch onsets"],
+    },
+    {
+      x: 226,
+      w: 188,
+      tag: "2 · Decoder (124M)",
+      title: "Sonata 4.1 SFT / Base",
+      lines: ["4-Bar Slide-First ordering", "4-Layer FiLM phrase plan", "Explicit L_/R_ & SWEEP"],
+    },
+    {
+      x: 440,
+      w: 184,
+      tag: "3 · Cabinet Physics",
+      title: "33-Sensor ArcadeStateV4",
+      lines: ["HandSim 3.0 kinematics", "Strict Slide Auditor", "0/16 infeasible & overload"],
+    },
+  ];
+
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.head}>
+        <h3 className={styles.title}>Sonata 4.1 architecture (123.95M decoder + 33-sensor physics)</h3>
+      </div>
+
+      <svg
+        viewBox="0 0 640 166"
+        className={styles.svg}
+        role="img"
+        aria-label="Three-stage diagram of Sonata 4.1: Aria 4.1 acoustic front-end feeding the 124M 4-Bar Slide-First Sonata 4.1 decoder, synchronized with 33-sensor ArcadeStateV4, HandSim 3.0, and Strict Slide Auditor."
+      >
+        {stages.map((s, idx) => (
+          <g key={s.title}>
+            <rect
+              x={s.x}
+              y="14"
+              width={s.w}
+              height="108"
+              rx="8"
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity={idx === 1 ? 0.45 : 0.2}
+              strokeWidth={idx === 1 ? 1.5 : 1}
+            />
+            <text x={s.x + 14} y="34" className={styles.axisLabel}>
+              {s.tag}
+            </text>
+            <text x={s.x + 14} y="54" className={styles.rowLabelBold}>
+              {s.title}
+            </text>
+            {s.lines.map((line, li) => (
+              <text key={line} x={s.x + 14} y={76 + li * 16} className={styles.valMuted}>
+                {line}
+              </text>
+            ))}
+            {idx < 2 && (
+              <path
+                d={`M ${s.x + s.w + 4} 68 L ${stages[idx + 1].x - 4} 68 M ${stages[idx + 1].x - 9} 63 L ${stages[idx + 1].x - 4} 68 L ${stages[idx + 1].x - 9} 73`}
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.45"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            )}
+          </g>
+        ))}
+
+        <path
+          d="M 532 122 L 532 146 L 320 146 L 320 124 M 315 129 L 320 124 L 325 129"
+          fill="none"
+          stroke="var(--coral)"
+          strokeWidth="1.5"
+          strokeDasharray="4 3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <text x="426" y="160" textAnchor="middle" className={styles.axisLabel}>
+          exact 33-sensor ArcadeStateV4 shared between training &amp; decoding (4-bar rewind safe)
+        </text>
+      </svg>
+
+      <figcaption className={styles.caption}>
+        <strong>Fig. 1.</strong> Sonata 4.1 doubles the planning horizon to 4-bar Slide-First phrases inside a 124M
+        decoder, enforcing stacked-branch, 120 ms slide-start clearance, and sub-65 ms teleport guards directly during
+        autoregressive decoding.
+      </figcaption>
+    </figure>
+  );
+}
+
+function Sonata41EvalV21Figure() {
+  const rows = [
+    {
+      label: "HandSim 3.0 awkwardness (p50)",
+      sft: 0.29,
+      base: 0.299,
+      gt: 0.403,
+      max: 0.46,
+      fmt: (n: number) => n.toFixed(3),
+      note: "−28% vs GT",
+    },
+    {
+      label: "Worst 4-bar peak awk (p50)",
+      sft: 1.197,
+      base: 1.46,
+      gt: 3.214,
+      max: 3.6,
+      fmt: (n: number) => n.toFixed(3),
+      note: "−63% vs GT",
+    },
+    {
+      label: "Strict slide defects (p50 / chart)",
+      sft: 5.05,
+      base: 10.78,
+      gt: null as number | null,
+      max: 12.5,
+      fmt: (n: number) => n.toFixed(2),
+      note: "−53% vs Base",
+    },
+    {
+      label: "Onset alignment F1 (p50)",
+      sft: 0.715,
+      base: 0.704,
+      gt: 1.0,
+      max: 1.05,
+      fmt: (n: number) => n.toFixed(3),
+      note: "+0.011 vs Base",
+    },
+    {
+      label: "Curved & compound slides (%)",
+      sft: 36.0,
+      base: 31.8,
+      gt: 38.2,
+      max: 44.0,
+      fmt: (n: number) => `${n.toFixed(1)}%`,
+      note: "near GT 38.2%",
+    },
+  ];
+
+  const left = 204;
+  const width = 262;
+  const rowH = 44;
+  const top = 16;
+  const h = top + rows.length * rowH + 14;
+
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.head}>
+        <h3 className={styles.title}>Eval v2.1 across 16 Modern DX songs (0/16 infeasible · 0/16 overload)</h3>
+        <div className={styles.legend} aria-hidden="true">
+          <span>
+            <i className={styles.swatchNew} /> Sonata 4.1 SFT
+          </span>
+          <span>
+            <i className={styles.swatchOld} /> Sonata 4.1 Base
+          </span>
+          <span>
+            <i className={styles.tickRef} /> Official Human GT
+          </span>
+        </div>
+      </div>
+
+      <svg
+        viewBox={`0 0 640 ${h}`}
+        className={styles.svg}
+        role="img"
+        aria-label="Eval v2.1 benchmark comparing Sonata 4.1 SFT against Sonata 4.1 Base and Official Human GT across 16 modern DX songs."
+      >
+        {rows.map((r, i) => {
+          const y = top + i * rowH;
+          const x = (v: number) => left + (v / r.max) * width;
+          return (
+            <g key={r.label}>
+              {i > 0 && <line x1="0" y1={y - 6} x2="640" y2={y - 6} className={styles.rowRule} />}
+              <text x="0" y={y + 18} className={styles.rowLabel}>
+                {r.label}
+              </text>
+              <rect x={left} y={y + 17} width={Math.max(2, x(r.base) - left)} height="7" rx="1.5" className={styles.barOld} />
+              <rect x={left} y={y + 4} width={Math.max(2, x(r.sft) - left)} height="10" rx="1.5" className={styles.barNew} />
+              {r.gt !== null && <line x1={x(r.gt)} y1={y + 2} x2={x(r.gt)} y2={y + 27} className={styles.offNotch} />}
+              <text x="478" y={y + 14} className={styles.valPrimary}>
+                {r.fmt(r.sft)} <tspan className={styles.valMuted}>/ {r.fmt(r.base)}</tspan>
+              </text>
+              <text x="636" y={y + 28} textAnchor="end" className={styles.deltaGood}>
+                {r.note}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      <figcaption className={styles.caption}>
+        <strong>Fig. 2.</strong> Clean 16-song Modern DX Eval v2.1 suite (<code>eval_v2_sft_s800_v2.json</code> vs{" "}
+        <code>eval_v21_mpr41_base_s3000.json</code>). Both models achieve 0/16 infeasible charts, 0/16 overloads, and
+        0.00% median sub-40 ms micro-jacks; Stage-2 SFT halves strict slide defects and raises curved/compound slide
+        richness to 36.0%.
+      </figcaption>
+    </figure>
+  );
+}
+
+function Sonata41RlhfLoopFigure() {
+  const tiers = [
+    {
+      k: "Tier 1 · Blind A/B Vote",
+      now: "+$1.00",
+      was: "1× base",
+      ref: "Watch ≥ 3s each · preference + tags",
+      pctNow: 34,
+      pctPrev: 34,
+    },
+    {
+      k: "Tier 2 · Edit from A or B",
+      now: "+$2.00",
+      was: "2× reward",
+      ref: "Fix 4-bar simai · instant preview + HS3",
+      pctNow: 67,
+      pctPrev: 34,
+    },
+    {
+      k: "Tier 3 · Scratch Rewrite",
+      now: "+$3.00",
+      was: "3× reward",
+      ref: "Original 4-bar chart · lossless DPO pair",
+      pctNow: 100,
+      pctPrev: 34,
+    },
+  ];
+
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.head}>
+        <h3 className={styles.title}>RLHF Arena tiered credit rewards (no daily cap)</h3>
+      </div>
+
+      <div className={styles.metricGrid}>
+        {tiers.map((m) => (
+          <div key={m.k} className={styles.metricCard}>
+            <span className={styles.metricLabel}>{m.k}</span>
+            <div className={styles.metricNums}>
+              <strong className={styles.metricNow}>{m.now}</strong>
+              <span className={styles.metricWas}>{m.was}</span>
+            </div>
+            <div className={styles.miniBars} aria-hidden="true">
+              <span className={styles.miniTrack}>
+                <i className={styles.miniFillNew} style={{ width: `${m.pctNow}%` }} />
+              </span>
+            </div>
+            <span className={styles.metricRef}>{m.ref}</span>
+          </div>
+        ))}
+      </div>
+
+      <figcaption className={styles.caption}>
+        <strong>Fig. 3.</strong> Counterfactual 4-bar RLHF loop on PrisX AI Platform. Every pre-generated clip preserves
+        exact prefix tokens and audio alignment on the origin so human votes and live simai fixes export cleanly into
+        DPO training JSONL.
+      </figcaption>
+    </figure>
+  );
+}
+
 export function NewsFigure({ id }: { id: string }) {
   switch (id) {
+    case "sonata41-architecture":
+      return <Sonata41ArchitectureFigure />;
+    case "sonata41-eval-v21":
+      return <Sonata41EvalV21Figure />;
+    case "sonata41-rlhf-loop":
+      return <Sonata41RlhfLoopFigure />;
     case "mpr25-architecture":
       return <Mpr25ArchitectureFigure />;
     case "mpr25-arcade-safety":
