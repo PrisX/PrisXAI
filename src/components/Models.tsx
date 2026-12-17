@@ -14,7 +14,7 @@ const MODELS = [
       ["Trained models", "Aria 4.1 + Sonata 4.1 SFT (123.95M, Stage-2 EMA)"],
       ["Choreography", "4-Bar Slide-First + 33-sensor ArcadeStateV4 + HandSim 3.0"],
       ["Eval v2.1 (16 DX)", "0/16 infeasible · 0/16 overload · awk 0.290 · strict −53%"],
-      ["Alignment & preview", "Live RLHF Arena ($1/$2/$3 no cap) + Web mai Chart X"],
+      ["Alignment & preview", "Live RLHF Arena ($1/$5/$10 no cap) + Web mai Chart X"],
     ],
   },
   {

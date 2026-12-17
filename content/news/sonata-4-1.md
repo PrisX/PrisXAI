@@ -45,8 +45,8 @@ That feedback maps directly onto how Sonata 4.1 generates charts. Because Sonata
 Inside [**RLHF Arena**](https://platform.prisx.tech/rlhf), signed-in closed-beta players review pre-generated 4-bar blind clips (randomly swapping Version A and Version B so model identities stay hidden until submission):
 
 - **Blind A/B vote (`+$1.00` credits · 1×):** watch at least 3 seconds of both Version A and Version B in the embedded `Web mai Chart X` player, choose which feels better (or mark a tie / both need work), and optionally tag why.
-- **Edit from A or B (`+$2.00` credits · 2×):** load either candidate's 4-bar `simai` snippet into the live editor, tweak the phrasing, press `Ctrl+Enter` to preview your edit immediately on the cabinet canvas, and audit it with live CPU HandSim 3.0 + Strict Slide Auditor checks.
-- **Write from scratch (`+$3.00` credits · 3×):** author an original 4-bar chart for that audio clip from a clean template.
+- **Edit from A or B (`+$5.00` credits · 5×):** load either candidate's 4-bar `simai` snippet into the live editor, tweak the phrasing, press `Ctrl+Enter` to preview your edit immediately on the cabinet canvas, and audit it with live CPU HandSim 3.0 + Strict Slide Auditor checks.
+- **Write from scratch (`+$10.00` credits · 10×):** author an original 4-bar chart for that audio clip from a clean template.
 - **No daily cap:** honest contributors can submit as many unseen clips as they like; hidden calibration pairs verify annotation quality and protect the DPO dataset from random clicking.
 
 The clean inference and 33-sensor physics codebase is prepared under **Apache-2.0**, while Sonata 4.1 weights remain hosted privately on [PrisX AI Platform](https://platform.prisx.tech) during closed beta. Our sealed 207-song test set remains untouched.
