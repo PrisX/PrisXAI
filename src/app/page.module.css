@@ -182,7 +182,7 @@
 /* People: cards with one anatomy, a plate on a colour block over the name, role and facts. */
 .people {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
@@ -230,7 +230,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  padding: 28px 32px 32px;
+  padding: 28px 28px 32px;
 }
 
 .personName {
@@ -252,7 +252,7 @@
   max-width: 44ch;
 }
 
-/* The facts and the link both sit on the card's bottom edge, so the two cards line up. */
+/* The facts and the link both sit on the card's bottom edge, so the cards line up. */
 .personRows,
 .personText > a {
   margin-top: auto;
@@ -266,10 +266,12 @@
   font-size: 0.9375rem;
 }
 
+/* The label column holds the longest label ("Also known as") and still leaves room for
+   "November 2026" on one line in the four-column desktop grid. */
 .personRows div {
   display: grid;
-  grid-template-columns: 7rem 1fr;
-  gap: 16px;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 10px;
   padding: 10px 0;
   border-top: 1px solid var(--line);
 }
@@ -580,6 +582,13 @@
   max-width: 26rem;
   position: sticky;
   top: calc(var(--nav-h) + 32px);
+}
+
+/* Below full desktop width the four people cards pair up instead of leaving a lone project card. */
+@media (max-width: 1279px) {
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Touch and narrow screens: no scroll-linked exit. */

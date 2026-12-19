@@ -385,6 +385,29 @@ export default function Home() {
               </div>
             </article>
             <article className={styles.person} style={{ ["--i" as string]: 2 }}>
+              <div className={`${styles.personArt} graph-paper`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, one pre-sized image */}
+                <img className={styles.portrait} src="/people/sql1024.webp" width={480} height={480} alt="SQL1024’s avatar" />
+              </div>
+              <div className={styles.personText}>
+                <h3 className={styles.personName}>SQL1024</h3>
+                <p className={styles.personRole}>Member</p>
+                <p className={styles.personBody}>
+                  A student who has worked on many reinforcement learning projects hopes to contribute to the team.
+                </p>
+                <dl className={styles.personRows}>
+                  <div>
+                    <dt>Main field</dt>
+                    <dd>RL</dd>
+                  </div>
+                  <div>
+                    <dt>Joined</dt>
+                    <dd>December 2026</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+            <article className={styles.person} style={{ ["--i" as string]: 3 }}>
               <div className={styles.personArt} style={{ background: "var(--lilac)" }}>
                 <Plate motif="dialogue" id="pxe" className={styles.personPlate} />
               </div>
